@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selección del Cajón · El Cajón de Sueños</title>
+  <meta name="description" content="Los libros que hemos leído, discutido y defendido: nuestra selección para lectores de 8 a 12 años y por qué la elegimos.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="seleccion">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><span>02</span><svg class="icono" aria-hidden="true"><use href="#i-sello"></use></svg>Curaduría</p>
+        <h1>Selección del Cajón</h1>
+        <p class="cabecera-seccion__intro">Estos libros los hemos leído, discutido y defendido. Solo entran los que nos hacen decir: «¡Tienes que leer esto!».</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-sello"></use></svg>
+      </div>
+    </header>
+
+    <!-- ===== Criterios · voz de la familia ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-criterios">
+      <div class="bloque__cabecera">
+        <div>
+          <p class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+          <h2 id="t-criterios" style="margin-top:var(--e-3)">Cómo elegimos</h2>
+          <p>No hay patrocinios ni listas de ventas: cada título pasa por las mismas cuatro preguntas.</p>
+        </div>
+      </div>
+      <ul class="pasos pasos--cuatro">
+        <li><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg><h3>¿Lo hemos leído entero?</h3><p>Siempre. Si no lo hemos terminado, no lo recomendamos.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-destello"></use></svg><h3>¿Engancha pronto?</h3><p>A los 8-12, las primeras páginas deciden. Buscamos libros que atrapen desde el principio.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg><h3>¿Respeta al lector?</h3><p>Ni moralinas ni textos que subestiman. Historias que tratan al niño como lector de verdad.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg><h3>¿Da que hablar?</h3><p>Nos gustan los libros que se comentan en la cena y se recomiendan en el recreo.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== La selección ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-elegidos">
+      <div class="bloque__cabecera">
+        <div>
+          <p class="antetitulo"><svg class="icono" aria-hidden="true"><use href="#i-estrella"></use></svg>Selección actual</p>
+          <h2 id="t-elegidos">Los elegidos de temporada</h2>
+        </div>
+        <a class="enlace-flecha" href="libros.html?seleccion=1">Filtrar la Selección en el catálogo <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+      </div>
+      <ul class="seleccion-lista" id="elegidos"></ul>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/seleccion.js?v=7" defer></script>
+</body>
+</html>

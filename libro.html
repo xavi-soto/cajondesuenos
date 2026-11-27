@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro · El Cajón de Sueños</title>
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="libros" data-subpagina>
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <!-- La ficha se pinta desde data/libros.js según ?id= -->
+    <div id="ficha"></div>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <!-- ===== Diálogo «Lo quiero»: aviso + formulario de demostración (sin pago) ===== -->
+  <dialog class="dialogo" id="dialogo-quiero" aria-labelledby="quiero-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="quiero-titulo">¡Buena elección!</h2>
+      <button type="button" class="boton-cerrar" data-cerrar>Cerrar <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p><b>Has elegido <span id="quiero-libro">este libro</span>.</b> Ahora necesitamos a alguien mayor de tu casa.</p>
+      <p><span class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</span></p>
+      <p>Os lo apartamos en la librería durante 48 horas para que vengáis a verlo juntos. No se paga nada por adelantado: si os convence, os lo lleváis.</p>
+
+      <form class="formulario" data-demo="quiero-ok">
+        <div class="campo">
+          <label for="q-nombre">Nombre de una persona adulta</label>
+          <input id="q-nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="q-contacto">Email o teléfono</label>
+          <input id="q-contacto" name="contacto" type="text" autocomplete="email" required aria-describedby="q-contacto-ayuda">
+          <span class="campo__ayuda" id="q-contacto-ayuda">Solo para avisaros de que el libro está apartado.</span>
+        </div>
+        <div class="campo">
+          <label for="q-nota">¿Algo que debamos saber? (opcional)</label>
+          <textarea id="q-nota" name="nota" rows="3"></textarea>
+        </div>
+        <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+        <button type="submit" class="boton">Apartar el libro</button>
+      </form>
+
+      <div class="confirmacion" id="quiero-ok" tabindex="-1" hidden>
+        <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Apartado!</h3>
+        <p>En la web real os llegaría un aviso cuando el libro esté listo en la librería. En esta maqueta no se ha enviado nada.</p>
+        <button type="button" class="boton boton--secundario" data-cerrar>Seguir explorando</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/ficha.js?v=7" defer></script>
+</body>
+</html>

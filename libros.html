@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libros · El Cajón de Sueños</title>
+  <meta name="description" content="Catálogo de libros para lectores de 8 a 12 años: aventura, misterio, fantasía, cómic, primeras novelas y curiosidades.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="libros">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><span>01</span><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg>Tienda</p>
+        <h1>Libros</h1>
+        <p class="cabecera-seccion__intro">Aventuras, misterios, cómics y curiosidades. Filtra por lo que te apetece y guarda tus favoritos con la estrella.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-libro"></use></svg>
+      </div>
+    </header>
+
+    <div class="envoltura catalogo">
+      <!-- ===== FILTROS ===== -->
+      <form class="filtros" id="filtros" aria-label="Filtrar libros">
+        <details class="filtros__panel" id="filtros-panel">
+          <summary class="pildora pildora--morado">
+            <span class="filtros__abrir"><svg class="icono" aria-hidden="true"><use href="#i-filtro"></use></svg>Filtrar libros <span class="contador" id="filtros-n" hidden>0</span></span>
+            <svg class="icono filtros__flecha" aria-hidden="true"><use href="#i-derecha"></use></svg>
+          </summary>
+          <div class="filtros__cuerpo">
+            <fieldset>
+              <legend>¿Qué te apetece?</legend>
+              <div class="filtros__opciones" id="f-tema"></div>
+            </fieldset>
+            <fieldset>
+              <legend>¿Cómo lees?</legend>
+              <div class="filtros__opciones" id="f-nivel"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Edad</legend>
+              <div class="filtros__opciones" id="f-edad"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Recomendados</legend>
+              <div class="filtros__opciones" id="f-seleccion"></div>
+            </fieldset>
+          </div>
+        </details>
+      </form>
+
+      <!-- ===== RESULTADOS ===== -->
+      <section aria-labelledby="resultados-titulo">
+        <h2 class="visualmente-oculto" id="resultados-titulo">Resultados</h2>
+        <div class="catalogo__estado">
+          <p class="catalogo__contador" id="contador" aria-live="polite" aria-atomic="true"></p>
+          <div class="filtros-activos" id="filtros-activos"></div>
+        </div>
+
+        <div class="rejilla-cont"><ul class="rejilla-libros" id="rejilla"></ul></div>
+
+        <div class="vacio" id="vacio" hidden>
+          <h3>Uy, aquí no hay nada…</h3>
+          <p>Ningún libro cumple todos esos filtros a la vez. Quita alguno o deja que el Cajón elija por ti.</p>
+          <div class="vacio__acciones">
+            <button type="button" class="boton boton--secundario" data-quitar-todo>Quitar todos los filtros</button>
+            <button type="button" class="boton boton--morado" data-abrir-cajon="sorpresa"><svg class="icono" aria-hidden="true"><use href="#i-cajon"></use></svg>Abrir el Cajón</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/catalogo.js?v=7" defer></script>
+</body>
+</html>

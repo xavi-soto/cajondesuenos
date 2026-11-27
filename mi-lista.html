@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi lista · El Cajón de Sueños</title>
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="lista">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><svg class="icono" aria-hidden="true"><use href="#i-estrella"></use></svg>Mi lista</p>
+        <h1>Tu pila de libros</h1>
+        <p class="cabecera-seccion__intro">Aquí guardas los libros que te han gustado. Cuando la tengas, enséñasela a tu familia y elegid juntos.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-estrella"></use></svg>
+      </div>
+    </header>
+
+    <div class="envoltura bloque">
+      <div id="lista-llena">
+        <div class="lista-barra">
+          <p id="lista-cuenta" aria-live="polite"></p>
+          <button type="button" class="boton" data-anadir-todos><svg class="icono" aria-hidden="true"><use href="#i-bolsa"></use></svg>Añadir todos al carrito</button>
+          <button type="button" class="boton boton--morado" id="ver-familia" aria-expanded="false" aria-controls="vista-familia">
+            <svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Enseñar a mi familia
+          </button>
+        </div>
+        <div class="rejilla-cont"><ul class="rejilla-libros" id="rejilla-lista"></ul></div>
+
+        <!-- ===== Vista para la familia: limpia, imprimible y copiable ===== -->
+        <section class="vista-familia caja" id="vista-familia" aria-labelledby="t-vista" tabindex="-1" hidden>
+          <p class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+          <h2 id="t-vista" style="margin:var(--e-3) 0 var(--e-4)">Los libros que ha elegido vuestro lector</h2>
+          <div class="tabla-envoltura">
+            <table class="tabla-lista">
+              <thead><tr><th scope="col">Título</th><th scope="col">Autor</th><th scope="col">Edad</th><th scope="col">Precio</th></tr></thead>
+              <tbody id="tabla-lista"></tbody>
+              <tfoot><tr><td colspan="3">Total orientativo</td><td id="tabla-total"></td></tr></tfoot>
+            </table>
+          </div>
+          <div class="vista-familia__acciones">
+            <button type="button" class="boton" data-anadir-todos><svg class="icono" aria-hidden="true"><use href="#i-bolsa"></use></svg>Comprarlos</button>
+            <button type="button" class="boton boton--verde" data-abrir-dialogo="dialogo-apartar">Apartarlos en la librería</button>
+            <button type="button" class="boton boton--secundario" id="imprimir">Imprimir</button>
+            <button type="button" class="boton boton--secundario" id="copiar">Copiar la lista</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="vacio" id="lista-vacia" hidden>
+        <h2>Tu lista está vacía… por ahora</h2>
+        <p>Toca la <b>★ estrella</b> de cualquier libro para guardarlo aquí.</p>
+        <div class="vacio__acciones">
+          <a class="boton boton--verde" href="libros.html"><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg>Explorar libros</a>
+          <button type="button" class="boton boton--morado" data-abrir-cajon><svg class="icono" aria-hidden="true"><use href="#i-cajon"></use></svg>Abrir el Cajón</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <dialog class="dialogo" id="dialogo-apartar" aria-labelledby="apartar-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="apartar-titulo">Apartar la pila</h2>
+      <button type="button" class="boton-cerrar" data-cerrar>Cerrar <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p>Os apartamos todos los libros de la lista durante 48 horas. Venid a verlos juntos y os lleváis los que os convenzan. No se paga nada por adelantado.</p>
+      <form class="formulario" data-demo="apartar-ok">
+        <div class="campo">
+          <label for="a-nombre">Nombre de una persona adulta</label>
+          <input id="a-nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="a-contacto">Email o teléfono</label>
+          <input id="a-contacto" name="contacto" type="text" autocomplete="email" required>
+        </div>
+        <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+        <button type="submit" class="boton">Apartar los libros</button>
+      </form>
+      <div class="confirmacion" id="apartar-ok" tabindex="-1" hidden>
+        <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Pila apartada!</h3>
+        <p>En la web real os avisaríamos cuando esté lista. En esta maqueta no se ha enviado nada.</p>
+        <button type="button" class="boton boton--secundario" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/mi-lista.js?v=7" defer></script>
+</body>
+</html>

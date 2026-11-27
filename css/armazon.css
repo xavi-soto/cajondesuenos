@@ -1,0 +1,527 @@
+/* ==========================================================================
+   El Cajón de Sueños · ARMAZÓN
+   Barra lateral (escritorio) / barra superior + menú de píldoras (móvil),
+   cabecera de sección a color, contenedor principal y pie.
+   ========================================================================== */
+
+:root { --ancho-lateral: 16.5rem; }
+
+/* ---- Color de la sección activa (la página "cambia de color") ---- */
+body                            { --sec-fondo: var(--papel);  --sec-texto: var(--tinta); }
+body[data-seccion="libros"]     { --sec-fondo: var(--verde);  --sec-texto: var(--tinta); }
+body[data-seccion="seleccion"]  { --sec-fondo: var(--morado); --sec-texto: var(--papel); }
+body[data-seccion="talleres"]   { --sec-fondo: var(--coral);  --sec-texto: var(--tinta); }
+body[data-seccion="familias"]   { --sec-fondo: var(--sol);    --sec-texto: var(--tinta); }
+body[data-seccion="visitanos"]  { --sec-fondo: var(--rosa);   --sec-texto: var(--tinta); }
+body[data-seccion="lista"]      { --sec-fondo: var(--sol);    --sec-texto: var(--tinta); }
+body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(--tinta); }
+
+/* Colores de cada cajón del menú (independientes de la página) */
+.c-libros    { --c-fondo: var(--verde);  --c-texto: var(--tinta); }
+.c-seleccion { --c-fondo: var(--morado); --c-texto: var(--papel); }
+.c-talleres  { --c-fondo: var(--coral);  --c-texto: var(--tinta); }
+.c-familias  { --c-fondo: var(--sol);    --c-texto: var(--tinta); }
+.c-visitanos { --c-fondo: var(--rosa);   --c-texto: var(--tinta); }
+.c-inicio    { --c-fondo: var(--papel);  --c-texto: var(--tinta); }
+.c-carrito   { --c-fondo: var(--menta);  --c-texto: var(--tinta); }
+
+/* ==========================================================================
+   CABECERA GLOBAL · móvil primero: barra superior fija
+   ========================================================================== */
+.lateral {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--e-2) var(--e-3);
+  padding: var(--e-2) var(--e-4);
+  background: var(--papel);
+  box-shadow: 0 3px 0 var(--rosa);
+}
+
+.lateral__logo {
+  display: block;
+  width: 4.25rem;          /* barra superior (móvil/tableta): logo más grande */
+  border-radius: 50%;
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .lateral__logo { width: 5rem; }   /* tableta: aún más presencia */
+}
+/* Móviles estrechos: todo tiene que caber en una fila sin scroll horizontal */
+@media (max-width: 25rem) {
+  .lateral { padding-inline: var(--e-3); gap: var(--e-2); }
+  .lateral__logo { width: 3.75rem; }
+  .lateral__acciones { gap: var(--e-1); }
+  .lateral__acciones .pildora { padding-inline: var(--e-3); gap: var(--e-1); }
+}
+/* Móviles muy pequeños (≤ 360px): el botón Menú se queda en icono; el texto sigue para lectores de pantalla */
+@media (max-width: 22.5rem) {
+  .lateral__logo { width: 3.25rem; }
+  .lateral__menu-texto {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+.lateral__logo img { width: 100%; }
+
+.lateral__nav { display: none; }   /* en móvil, las secciones viven en el menú de píldoras */
+
+.lateral__acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--e-2);
+}
+.lateral__acciones .pildora { padding-inline: var(--e-4); font-size: var(--t-s); }
+.lateral__cajon { display: none; }
+
+/* Contador de Mi lista */
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 .35em;
+  background: var(--morado);
+  color: var(--papel);
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: var(--t-xs);
+  font-stretch: 100%;
+}
+.contador.salta { animation: salta var(--dur-media) var(--curva); }
+@keyframes salta {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.45) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+/* Chapa de ubicación (solo móvil): el niño siempre sabe dónde está */
+.lateral__ubicacion {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  justify-self: start;
+  margin: 0 0 var(--e-1);
+  padding: var(--e-1) var(--e-3);
+  background: var(--c-fondo, var(--papel));
+  color: var(--c-texto, var(--tinta));
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-s);
+  line-height: 1.3;
+}
+.lateral__ubicacion .num { font-family: var(--f-texto); font-size: var(--t-xs); }
+
+/* Texto que se oculta (solo visualmente) en pantallas muy estrechas */
+@media (max-width: 25rem) {
+  .solo-amplio {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   ESCRITORIO (≥64rem): barra lateral fija, cajones a color
+   ========================================================================== */
+@media (min-width: 64rem) {
+  .lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--ancho-lateral);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* Todo se dimensiona con el alto de la ventana para que la barra quepa sin scroll */
+    gap: clamp(0.5rem, 1.8vh, 1rem);
+    padding: clamp(0.75rem, 2.5vh, 1.5rem) var(--e-4) clamp(0.75rem, 2vh, 1rem);
+    border-bottom: 0;
+    box-shadow: none;
+    overflow-y: auto;   /* solo red de seguridad para ventanas extremadamente bajas */
+  }
+
+  .lateral__logo { width: clamp(7.5rem, 24vh, 11.5rem);   /* logo grande: 120-184px */ align-self: center; flex-shrink: 0; }
+
+  /* Los cajones crecen para ocupar el alto libre (con tope, para monitores muy altos) */
+  .lateral__nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 32rem;   /* cajones más contenidos en pantallas altas */
+  }
+  .lateral__nav .mueble { flex: 1; grid-auto-rows: 1fr; }
+  .lateral__nav .mueble > li { display: flex; }
+  .lateral__nav .cajon-nav { flex: 1; align-content: space-between; }
+  .lateral__menu, .lateral__ubicacion { display: none; }
+
+  .lateral__acciones {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(0.375rem, 1vh, 0.5rem);
+    flex-shrink: 0;   /* el sobrante (monitores muy altos) queda abajo, no aquí */
+    /* Separación con el menú = el alto de una píldora (44px), descontando el gap de la barra */
+    margin-top: calc(var(--tactil) - clamp(0.5rem, 1.8vh, 1rem));
+  }
+  .lateral__acciones .pildora { justify-content: space-between; min-height: var(--tactil); padding-block: 0; font-size: var(--t-s); }   /* más pequeñas, pero con 44px de área táctil */
+  .lateral__acciones .lateral__cajon { justify-content: center; }   /* «Abrir el Cajón» centrado */
+  .lateral__cajon { display: inline-flex; }
+
+  .contenido, .pie { margin-left: var(--ancho-lateral); }
+}
+
+/* ---- El mueble: los cajones de sección ---- */
+.mueble {
+  list-style: none;
+  padding: var(--e-2);
+  display: grid;
+  gap: var(--e-2);
+  background: var(--blanco);
+  border: 0;
+  border-radius: var(--radio);
+  /* Mini sombra paralela en el coral del logotipo, como la de la primera versión */
+  box-shadow: 3px 3px 0 var(--coral);
+}
+
+.cajon-nav {
+  position: relative;
+  display: grid;
+  gap: var(--e-1);
+  min-height: 4.5rem;
+  padding: var(--e-2) var(--e-3);
+  background: var(--c-fondo);
+  color: var(--c-texto);
+  border: 0;
+  border-radius: var(--radio);
+  text-decoration: none;
+  transition: transform var(--dur-rapida) var(--curva);
+}
+/* El tirador del cajón */
+.cajon-nav::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 2.25rem;
+  height: 5px;
+  margin-left: -1.125rem;
+  background: currentColor;
+  border-radius: 2px;
+  opacity: .4;
+}
+.cajon-nav__fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: var(--t-xs);
+}
+.cajon-nav__nombre {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding-bottom: var(--e-2);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-m);
+  line-height: 1.15;
+}
+.cajon-nav__aqui { display: none; }
+
+.cajon-nav:hover { transform: translateX(4px); }
+
+/* Sección activa: el cajón "se abre" (sale hacia el contenido) */
+.cajon-nav[aria-current] {
+  transform: translateX(var(--e-4));
+}
+.cajon-nav[aria-current] .cajon-nav__flecha { display: none; }
+.cajon-nav[aria-current] .cajon-nav__aqui {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.cajon-nav[aria-current] .cajon-nav__aqui::before {
+  content: "";
+  width: .6em; height: .6em;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* ---- Ventanas muy bajas (≤ 37rem de alto): logo algo menor para que todo quepa ---- */
+@media (min-width: 64rem) and (max-height: 41rem) {
+  .lateral__logo { width: clamp(5rem, 18vh, 7rem); }
+}
+@media (min-width: 64rem) and (max-height: 36rem) {
+  .lateral__logo { width: 4.5rem; }
+}
+
+/* ---- Ventanas de escritorio MUY BAJAS: cajones en una sola fila ----
+   número · icono + nombre · flecha. Mantiene el área táctil de 44px. */
+@media (min-width: 64rem) and (max-height: 60rem) {
+  .mueble { gap: 0.375rem; padding: 0.375rem; }
+  .lateral__nav .cajon-nav {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    align-content: center;
+    gap: var(--e-2);
+    min-height: var(--tactil);
+    padding: var(--e-1) var(--e-3);
+  }
+  .cajon-nav::after { display: none; }               /* el tirador no cabe en una fila */
+  .cajon-nav__fila { display: contents; }
+  .cajon-nav__fila > span:first-child { order: 0; }  /* número */
+  .cajon-nav__nombre { order: 1; padding-bottom: 0; font-size: var(--t-s); }
+  .cajon-nav__flecha, .cajon-nav__aqui { order: 2; }
+  /* "Estás aquí": queda el punto; el texto sigue para lectores de pantalla (y aria-current) */
+  .cajon-nav[aria-current] .cajon-nav__aqui { font-size: 0; gap: 0; }
+  .cajon-nav[aria-current] .cajon-nav__aqui::before { width: 0.6rem; height: 0.6rem; }
+  .cajon-nav[aria-current] { transform: translateX(var(--e-3)); }
+}
+
+/* ==========================================================================
+   MENÚ MÓVIL · capa de píldoras (diálogo nativo: foco atrapado y Esc)
+   ========================================================================== */
+.menu-movil {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--e-4) var(--e-4) var(--e-6);
+  background: var(--papel-fuerte);   /* mismo color que el pie de página */
+  color: var(--tinta);
+  border: 0;
+  overflow-y: auto;
+}
+.menu-movil::backdrop { background: var(--papel-fuerte); }
+.menu-movil[open] { display: flex; flex-direction: column; }
+
+.menu-movil__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-3);
+}
+.menu-movil__cabecera img { width: 3.75rem; }
+
+.menu-movil__lista {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-6) auto 0;
+  width: 100%;
+  max-width: 34rem;
+  display: grid;
+  gap: var(--e-3);
+}
+.menu-movil__lista .pildora {
+  width: 100%;
+  min-height: 3.75rem;
+  justify-content: flex-start;
+  padding-inline: var(--e-4);
+  font-size: var(--t-l);
+  border-color: transparent;
+  background: var(--c-fondo);
+  color: var(--c-texto);
+}
+.menu-movil__lista .num {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: var(--t-s);
+  font-stretch: 100%;
+  text-transform: none;
+}
+.menu-movil__lista .aqui {
+  margin-left: auto;
+  padding: 0 var(--e-2);
+  font-family: var(--f-texto);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  font-stretch: 100%;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--blanco);
+  color: var(--tinta);
+  border-radius: var(--radio-pildora);
+}
+.menu-movil__extra {
+  margin: var(--e-5) auto 0;
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+.menu-movil__extra .pildora { flex: 1 1 12rem; }
+/* Talleres es coral como el fondo del menú: va en coral profundo con texto claro
+   (papel sobre coral profundo 4,46:1, texto grande) */
+
+.menu-movil__lema {
+  margin: auto auto 0;
+  padding-top: var(--e-6);
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  font-size: var(--t-l);
+  letter-spacing: .08em;
+  color: var(--morado);   /* 5,75:1 sobre el beige */
+}
+
+/* Entrada suave del menú (se apaga con movimiento reducido) */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-movil[open] .menu-movil__lista li { animation: entra-pildora var(--dur-media) var(--curva) both; }
+  .menu-movil[open] .menu-movil__lista li:nth-child(2) { animation-delay: 30ms; }
+  .menu-movil[open] .menu-movil__lista li:nth-child(3) { animation-delay: 60ms; }
+  .menu-movil[open] .menu-movil__lista li:nth-child(4) { animation-delay: 90ms; }
+  .menu-movil[open] .menu-movil__lista li:nth-child(5) { animation-delay: 120ms; }
+  .menu-movil[open] .menu-movil__lista li:nth-child(6) { animation-delay: 150ms; }
+}
+@keyframes entra-pildora {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   CONTENIDO Y CABECERA DE SECCIÓN
+   ========================================================================== */
+.contenido { display: block; }
+.contenido:focus { outline: none; }
+
+.envoltura {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--e-4);
+}
+@media (min-width: 40rem) { .envoltura { padding-inline: var(--e-6); } }
+
+.cabecera-seccion {
+  position: relative;
+  overflow: hidden;
+  background: var(--sec-fondo);
+  color: var(--sec-texto);
+}
+.cabecera-seccion .envoltura {
+  position: relative;
+  padding-block: var(--e-6) var(--e-7);
+}
+.cabecera-seccion__num {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-bottom: var(--e-3);
+  padding: var(--e-1) var(--e-3);
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: var(--radio-pildora);
+  font-weight: 700;
+  font-size: var(--t-s);
+}
+.cabecera-seccion h1 { max-width: 16ch; }
+.cabecera-seccion__intro {
+  margin-top: var(--e-4);
+  font-size: var(--t-l);
+  line-height: 1.45;
+  max-width: 38ch;
+}
+.cabecera-seccion__migas {
+  margin-bottom: var(--e-3);
+  font-weight: 700;
+  font-size: var(--t-s);
+}
+.cabecera-seccion__migas a { color: inherit; }
+
+/* Icono gigante decorativo de la sección */
+.cabecera-seccion__deco {
+  position: absolute;
+  right: -2rem;
+  bottom: -2.5rem;
+  width: clamp(9rem, 30vw, 16rem);
+  height: clamp(9rem, 30vw, 16rem);
+  opacity: .18;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .cabecera-seccion {
+    margin: var(--e-4) var(--e-4) 0;
+    border: 0;
+    border-radius: var(--radio);
+  }
+}
+
+/* Bloques de página */
+.bloque { padding-block: var(--e-7); }
+.bloque + .bloque { padding-top: 0; }
+.bloque__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--e-3) var(--e-5);
+  margin-bottom: var(--e-5);
+}
+.bloque__cabecera p { margin-top: var(--e-2); }
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--tactil);
+  font-family: var(--f-display);
+  font-weight: 700;
+  color: var(--terracota);   /* enlace: 5,57:1 sobre papel */
+}
+
+/* ==========================================================================
+   PIE
+   ========================================================================== */
+.pie {
+  margin-top: var(--e-8);
+  background: var(--papel-fuerte);   /* el fondo de la página, más oscuro */
+  color: var(--tinta);               /* 10,57:1 */
+}
+.pie .envoltura {
+  display: grid;
+  gap: var(--e-6);
+  padding-block: var(--e-7) var(--e-5);
+}
+@media (min-width: 48rem) {
+  .pie .envoltura { grid-template-columns: 1.4fr 1fr; align-items: center; }
+}
+.pie__marca { display: flex; gap: var(--e-4); align-items: center; }
+.pie__marca img { width: 5rem; }
+.pie__marca p { font-family: var(--f-display); font-weight: 700; font-size: var(--t-l); line-height: 1.25; }
+.pie h2 {
+  font-size: var(--t-s);
+  font-family: var(--f-texto);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--morado);              /* 4,60:1 */
+  margin-bottom: var(--e-2);
+}
+.pie ul { list-style: none; padding: 0; }
+.pie li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil);
+  color: var(--tinta);
+}
+.pie address { font-style: normal; }
+.pie__aviso {
+  grid-column: 1 / -1;
+  padding-top: var(--e-4);
+  border-top: 1px solid rgb(30 26 43 / .2);
+  font-size: var(--t-xs);
+  max-width: none;
+}

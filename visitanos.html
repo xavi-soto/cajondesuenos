@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visítanos · El Cajón de Sueños</title>
+  <meta name="description" content="Dirección, horario y contacto de la librería El Cajón de Sueños.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="visitanos">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><span>05</span><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"></use></svg>La librería</p>
+        <h1>Visítanos</h1>
+        <p class="cabecera-seccion__intro">Ven a abrir cajones de verdad. Hay un rincón para leer en el suelo y alguien que siempre sabe qué recomendarte.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-ubicacion"></use></svg>
+      </div>
+    </header>
+
+    <section class="bloque envoltura" aria-labelledby="t-donde">
+      <div class="dos-columnas">
+        <div class="caja caja--menta">
+          <h2 id="t-donde">Dónde y cuándo</h2>
+          <address style="font-style:normal;margin-bottom:var(--e-4)">
+            <b>El Cajón de Sueños</b><br>
+            Calle de las Estanterías, 7<br>
+            00000 Ciudad Ejemplo<br>
+            Teléfono: 000 000 000 <span class="campo__ayuda">(ficticio)</span>
+          </address>
+          <h3 style="margin-bottom:var(--e-2)">Horario</h3>
+          <dl class="horario">
+            <dt>Lunes</dt><dd>Cerrado</dd>
+            <dt>Martes a viernes</dt><dd>10:00–14:00 y 17:00–20:30</dd>
+            <dt>Sábados</dt><dd>10:00–14:00 (talleres por la mañana)</dd>
+            <dt>Domingos</dt><dd>Cerrado</dd>
+          </dl>
+        </div>
+
+        <!-- ILUSTRACIÓN: visitanos-mapa · mapa ilustrado o captura de mapa, sugerido 800×600.
+             En la web real puede ir aquí un mapa embebido. -->
+        <div class="hueco-ilustracion mapa" data-ilustracion="visitanos-mapa">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Mapa ilustrado de ejemplo: la librería está en una esquina, junto a un parque.">
+            <rect width="400" height="300" fill="#D5F0E8"/>
+            <path d="M0 120h400M0 220h400M120 0v300M290 0v300" stroke="#FFF7EA" stroke-width="22"/>
+            <path d="M0 120h400M0 220h400M120 0v300M290 0v300" stroke="#B23A33" stroke-width="2" stroke-dasharray="8 8"/>
+            <rect x="150" y="140" width="120" height="60" fill="#3DB499"/>
+            <circle cx="180" cy="170" r="12" fill="#1D7562"/><circle cx="215" cy="162" r="10" fill="#1D7562"/><circle cx="245" cy="175" r="12" fill="#1D7562"/>
+            <rect x="20" y="20" width="80" height="80" fill="#E4DDF4"/>
+            <rect x="310" y="240" width="70" height="50" fill="#FBDCD8"/>
+            <rect x="310" y="20" width="70" height="80" fill="#FFF7EA"/>
+            <path d="M290 120s-26-24-26-42a26 26 0 0 1 52 0c0 18-26 42-26 42z" fill="#ED6C64"/>
+            <circle cx="290" cy="78" r="9" fill="#FFF7EA"/>
+            <text x="160" y="232" font-family="sans-serif" font-size="13" font-weight="700" fill="#B23A33">Parque</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque envoltura" aria-labelledby="t-escribe">
+      <div class="dos-columnas">
+        <div>
+          <h2 id="t-escribe">Escríbenos</h2>
+          <p style="margin-top:var(--e-3)">¿Buscas un libro concreto, quieres organizar una visita con tu clase o tienes una pregunta? Cuéntanoslo.</p>
+          <p style="margin-top:var(--e-3)"><span class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</span></p>
+          <p style="margin-top:var(--e-2)">Si sois menores, pedid a una persona adulta que escriba con vosotros.</p>
+        </div>
+        <div class="caja">
+          <form class="formulario" data-demo="contacto-ok">
+            <div class="campo">
+              <label for="c-nombre">Nombre</label>
+              <input id="c-nombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="c-mensaje">Mensaje</label>
+              <textarea id="c-mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+            <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+            <button type="submit" class="boton">Enviar mensaje</button>
+          </form>
+          <div class="confirmacion" id="contacto-ok" tabindex="-1" hidden>
+            <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Mensaje listo!</h3>
+            <p>En la web real te responderíamos pronto. En esta maqueta no se ha enviado nada.</p>
+            <button type="button" class="boton boton--secundario" data-demo-otra="contacto-ok">Escribir otro mensaje</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+</body>
+</html>

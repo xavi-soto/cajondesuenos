@@ -1,0 +1,600 @@
+/* ==========================================================================
+   El Cajón de Sueños · COMPONENTES BASE
+   Iconos, píldoras, botones, sello de curaduría, etiqueta de familias, portadas.
+   ========================================================================== */
+
+/* ---- Iconos (sprite inline inyectado por js/iconos.js) ---- */
+.icono {
+  display: inline-block;   /* en línea con el texto (la base pone los svg en bloque) */
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: middle;
+}
+
+/* ---- Píldora: navegación, filtros, chips ----
+   Color por variables: --p-fondo / --p-texto (usar SIEMPRE pares AA de tokens.css) */
+.pildora {
+  --p-fondo: var(--papel);
+  --p-texto: var(--tinta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--tactil);
+  padding: var(--e-2) var(--e-5);
+  background: var(--p-fondo);
+  color: var(--p-texto);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--t-m);
+  line-height: 1.15;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Mezcla tipográfica por píldora (máx. 2 estilos por pantalla) */
+.pildora--grito {          /* 800 condensada, mayúsculas */
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pildora--susurro {        /* 400 ancha, minúsculas */
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+.pildora--verde   { --p-fondo: var(--verde);  --p-texto: var(--tinta); }
+.pildora--coral   { --p-fondo: var(--coral);  --p-texto: var(--tinta); }
+.pildora--morado  { --p-fondo: var(--morado); --p-texto: var(--papel); }
+.pildora--sol     { --p-fondo: var(--sol);    --p-texto: var(--tinta); }
+.pildora--menta   { --p-fondo: var(--menta);  --p-texto: var(--tinta); }
+.pildora--rosa    { --p-fondo: var(--rosa);   --p-texto: var(--tinta); }
+.pildora--lila    { --p-fondo: var(--lila);   --p-texto: var(--morado); }
+
+
+/* ---- Botón de acción (CTA) con sombra de viñeta ----
+   Sin contorno ni sombra: se identifica por su relleno de color. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--tactil);
+  padding: var(--e-2) var(--e-5);
+  background: var(--coral);
+  color: var(--tinta);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-m);
+  text-decoration: none;
+  transition: transform var(--dur-rapida) var(--curva-suave), filter var(--dur-rapida);
+}
+.boton:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.boton:active { transform: translateY(1px); }
+
+/* El botón principal ya es coral: contorno y sombra un tono más profundos para que se lea su forma */
+.boton--secundario { background: var(--lila); }   /* sin contorno: relleno lila (se ve sobre papel, rosa y menta) */
+.boton--morado { background: var(--morado); color: var(--papel); }
+
+/* ---- Sello "Selección del Cajón" (curaduría) ---- */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: var(--e-1) var(--e-3);
+  background: var(--morado);
+  color: var(--papel);
+  border: 0;
+  border-radius: var(--radio);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-xs);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);   /* gesto de sello estampado */
+}
+.sello .icono { width: 1.1em; height: 1.1em; color: var(--sol); }
+
+/* ---- Etiqueta "Para familias" (marca la voz de la familia) ---- */
+.etiqueta-familias {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-1) var(--e-3);
+  background: var(--sol);
+  color: var(--tinta);
+  border: 0;
+  border-radius: var(--radio);
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Portada marcador (CSS + SVG, sin fotos) ----
+   Colores por variables --pt-fondo / --pt-texto, que llegan de data/libros.js */
+.portada {
+  --pt-fondo: var(--verde);
+  --pt-texto: var(--tinta);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: var(--pt-fondo);
+  color: var(--pt-texto);
+  border: 0;
+  border-radius: var(--radio) calc(var(--radio) * 2) calc(var(--radio) * 2) var(--radio);
+}
+
+/* Las unidades cqi solo miden al contenedor desde sus HIJOS: por eso el
+   relleno va en este hijo y no en .portada */
+.portada__contenido {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10cqi 9cqi 9cqi 17cqi;      /* hueco a la izquierda para el lomo */
+}
+
+/* Lomo: banda oscura con dos hendiduras */
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10cqi;
+  background:
+    linear-gradient(to right, transparent 70%, rgb(0 0 0 / .25) 70% 76%, transparent 76%),
+    rgb(0 0 0 / .18);
+}
+
+/* Motivo del tema: icono grande, tenue, decorativo */
+.portada__motivo {
+  position: absolute;
+  right: -8cqi;
+  bottom: 14cqi;
+  width: 62cqi;
+  height: 62cqi;
+  opacity: .22;
+  stroke-width: 1.5;
+}
+
+.portada__titulo {
+  position: relative;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 13cqi;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.portada__autor {
+  position: relative;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: max(7.5cqi, 0.75rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Hueco de ilustración real: si existe imagen, cubre la portada */
+.portada__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   TARJETA DE LIBRO  +  MOMENTO DE JUEGO 1: "portada viva"
+   ========================================================================== */
+.rejilla-cont { container-type: inline-size; }
+.rejilla-libros {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-6) var(--e-4);
+}
+@container (min-width: 36rem) { .rejilla-libros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-7) var(--e-5); } }
+@container (min-width: 54rem) { .rejilla-libros { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rejilla-libros > li { max-width: none; }
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  height: 100%;
+  font-size: var(--t-s);
+  line-height: 1.4;
+}
+.tarjeta__enlace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radio);
+}
+.tarjeta__enlace .portada {
+  transform-origin: 30% 100%;
+  transition: transform var(--dur-media) var(--curva);
+}
+.tarjeta__titulo {
+  color: var(--morado);   /* título pequeño: morado (6,93:1), no coral */
+  font-size: var(--t-m);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tarjeta__enlace:hover .tarjeta__titulo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.tarjeta .sello {
+  position: absolute;
+  top: -.75rem;
+  left: -.4rem;
+  z-index: 1;
+  white-space: nowrap;
+}
+.tarjeta__meta {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1) var(--e-3);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+.tarjeta__meta li { display: inline-flex; align-items: center; gap: var(--e-1); }
+.tarjeta__pie {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-2);
+}
+.tarjeta__precio { font-family: var(--f-display); font-weight: 800; font-size: var(--t-m); }
+
+/* Portada viva: se inclina y asoma el lomo, con un pequeño rebote.
+   Con movimiento reducido no se mueve (el título se subraya igualmente). */
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta__enlace:hover .portada,
+  .tarjeta__enlace:focus-visible .portada {
+    transform: perspective(700px) rotateY(16deg) rotateZ(-2deg) translateY(-4px);
+  }
+  .tarjeta__enlace:active .portada { transform: perspective(700px) rotateY(8deg) scale(.98); }
+}
+
+/* ---- Estrella "Guardar en mi lista" (MOMENTO DE JUEGO 3) ---- */
+.estrella {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tactil);
+  height: var(--tactil);
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--rosa);
+  color: var(--coral-profundo);
+  border: 0;
+  border-radius: 50%;
+  transition: transform var(--dur-rapida) var(--curva);
+}
+.estrella .icono { width: 1.35rem; height: 1.35rem; }
+.estrella:hover { transform: rotate(-10deg) scale(1.06); }
+.estrella[aria-pressed="true"] { background: var(--sol); color: var(--terracota); }
+.estrella[aria-pressed="true"] .icono,
+.boton[data-guardar][aria-pressed="true"] .icono { fill: currentColor; }
+.boton[data-guardar][aria-pressed="true"] { background: var(--sol); }
+.brilla { animation: brilla var(--dur-media) var(--curva); }
+@keyframes brilla {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.25) rotate(-10deg); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   DIÁLOGOS (nativos <dialog>: foco atrapado, Esc cierra)
+   ========================================================================== */
+.dialogo {
+  width: calc(100% - 2rem);
+  max-width: 36rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 0;
+  border-radius: var(--radio);
+}
+.dialogo::backdrop { background: rgb(95 72 149 / .55); }   /* velo morado, no negro */
+.dialogo__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-4) var(--e-3) var(--e-5);
+  background: var(--dlg-fondo, var(--coral));
+  color: var(--dlg-texto, var(--tinta));
+}
+.dialogo__cabecera h2 { font-size: var(--t-xl); padding-top: var(--e-1); }
+.dialogo__cuerpo { padding: var(--e-5); display: grid; gap: var(--e-4); }
+.dialogo--morado { --dlg-fondo: var(--morado); --dlg-texto: var(--papel); }
+.dialogo--sol    { --dlg-fondo: var(--sol);    --dlg-texto: var(--tinta); }
+
+.boton-cerrar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: var(--tactil);
+  min-width: var(--tactil);
+  padding: 0 var(--e-3);
+  background: var(--papel);
+  color: var(--tinta);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-s);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo[open] { animation: entra-dialogo var(--dur-media) var(--curva); }
+}
+@keyframes entra-dialogo {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   FORMULARIOS (de demostración: no envían datos)
+   ========================================================================== */
+.formulario { display: grid; gap: var(--e-4); }
+.campo { display: grid; gap: var(--e-1); }
+.campo label { font-weight: 700; }
+.campo__ayuda { font-size: var(--t-xs); }
+.campo input, .campo select, .campo textarea {
+  width: 100%;
+  min-height: var(--tactil);
+  padding: var(--e-2) var(--e-3);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+}
+.campo textarea { min-height: 7rem; resize: vertical; }
+.campo input:user-invalid, .campo textarea:user-invalid, .campo select:user-invalid {
+  border-color: var(--coral-texto);
+  border-width: 3px;
+}
+.dos-campos { display: grid; gap: var(--e-4); }
+@media (min-width: 36rem) { .dos-campos { grid-template-columns: 1fr 1fr; } }
+
+.aviso-maqueta {
+  display: flex;
+  gap: var(--e-2);
+  align-items: flex-start;
+  padding: var(--e-3);
+  background: var(--lila);
+  color: var(--morado);
+  border-radius: var(--radio);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+.confirmacion {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  background: var(--menta);
+  border-radius: var(--radio);
+}
+.confirmacion:focus { outline: none; }
+.confirmacion h3 { display: flex; align-items: center; gap: var(--e-2); }
+[hidden] { display: none !important; }
+
+/* ==========================================================================
+   AVISO FLOTANTE (microrrecompensa al guardar)
+   ========================================================================== */
+.aviso-flotante {
+  position: fixed;
+  left: 50%;
+  bottom: var(--e-5);
+  z-index: 200;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: var(--e-3) var(--e-5);
+  background: var(--morado);
+  color: var(--papel);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.aviso-flotante:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-flotante.visible { animation: sube-aviso var(--dur-media) var(--curva); }
+}
+@keyframes sube-aviso {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to   { opacity: 1; transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   HUECO DE ILUSTRACIÓN (sustituible por una ilustración real)
+   Busca data-ilustracion="…" en el HTML. Lista completa en guia.html.
+   ========================================================================== */
+.hueco-ilustracion { position: relative; display: block; width: 100%; }
+
+/* Contorno de las ilustraciones SVG: las formas rellenas llevan una línea en el
+   coral del logotipo (--linea-ilustracion). Las líneas de detalle (sin relleno)
+   no se tocan. */
+.hueco-ilustracion, .cajon-escena { --linea-ilustracion: var(--coral); }
+.hueco-ilustracion svg :is(rect, path, circle)[fill]:not([fill="none"]),
+.cajon-escena svg :is(rect, path, circle)[fill]:not([fill="none"]) {
+  stroke: var(--linea-ilustracion);
+  stroke-width: 7;          /* se ve solo la mitad exterior (~3,5): el trazo va DETRÁS del relleno */
+  stroke-linejoin: round;
+  paint-order: stroke;      /* así las formas pequeñas (estrellas) no adelgazan */
+}
+.hueco-ilustracion > svg { width: 100%; height: auto; }
+.hueco-ilustracion > img { width: 100%; height: auto; border-radius: var(--radio); }
+
+/* ==========================================================================
+   CARRITO (DEMOSTRACIÓN): botón de bolsa, panel lateral y líneas
+   ========================================================================== */
+.tarjeta__acciones { display: inline-flex; gap: var(--e-2); flex-shrink: 0; }
+
+/* Botón redondo "Añadir al carrito" (coral = comprar) */
+.boton-carrito {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tactil);
+  height: var(--tactil);
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--coral);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 50%;
+  transition: transform var(--dur-rapida) var(--curva);
+}
+.boton-carrito .icono { width: 1.35rem; height: 1.35rem; }
+
+/* Botón WhatsApp: verde (tinta encima 6,61:1), junto al de compra */
+.boton-whatsapp {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tactil);
+  height: var(--tactil);
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--verde);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 50%;
+  transition: transform var(--dur-rapida) var(--curva);
+}
+.boton-whatsapp .icono { width: 1.35rem; height: 1.35rem; }
+.boton-whatsapp:hover { transform: rotate(8deg) scale(1.06); }
+.boton--whatsapp { background: var(--verde); }
+
+/* Diálogo «¡Pregunta por él en tiempo real!» */
+.dialogo--whatsapp { --dlg-fondo: var(--verde); --dlg-texto: var(--tinta); max-width: 30rem; }
+.whatsapp-libro { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--e-4); align-items: center; }
+.whatsapp-libro__portada .portada__contenido { display: none; }
+.whatsapp-burbuja {
+  position: relative;
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--e-3) var(--e-4);
+  background: var(--menta);
+  border-radius: var(--radio) var(--radio) 0 var(--radio);
+  font-size: var(--t-s);
+}
+.whatsapp-horario { display: flex; gap: var(--e-2); align-items: flex-start; font-size: var(--t-xs); font-weight: 700; }
+.boton-carrito:hover { transform: rotate(-8deg) scale(1.06); }
+
+/* Panel lateral del carrito: entra por la derecha en escritorio, ocupa la pantalla en móvil */
+.dialogo--carrito {
+  --dlg-fondo: var(--coral);
+  margin: 0 0 0 auto;
+  width: 100%;
+  max-width: 28rem;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo--carrito[open] { animation: entra-panel var(--dur-media) var(--curva-suave); }
+}
+@keyframes entra-panel {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.carrito-lineas { list-style: none; padding: 0; display: grid; gap: var(--e-3); }
+.carrito-linea {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: var(--e-3);
+  align-items: start;
+  padding: var(--e-3);
+  background: var(--blanco);
+  border-radius: var(--radio);
+}
+.carrito-linea__portada .portada__contenido { display: none; }   /* miniatura: solo color y motivo */
+.carrito-linea__info { display: grid; gap: var(--e-1); min-width: 0; }
+.carrito-linea__titulo {
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--morado);
+  overflow-wrap: break-word;
+}
+.carrito-linea__autor { font-size: var(--t-xs); }
+.carrito-linea__fin { display: grid; justify-items: end; gap: var(--e-2); }
+.carrito-linea__importe { font-family: var(--f-display); font-weight: 800; white-space: nowrap; }
+.carrito-linea__quitar {
+  display: grid; place-items: center;
+  width: var(--tactil); height: var(--tactil);
+  padding: 0; background: var(--rosa); color: var(--terracota);
+  border: 0; border-radius: 50%;
+}
+
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  margin-top: var(--e-1);
+  padding: 2px;
+  background: var(--papel);
+  border-radius: var(--radio-pildora);
+  justify-self: start;
+}
+.cantidad__boton {
+  display: grid; place-items: center;
+  width: var(--tactil); height: var(--tactil);
+  padding: 0; background: var(--lila); color: var(--morado);
+  border: 0; border-radius: 50%;
+}
+.cantidad__boton:disabled { opacity: .4; cursor: not-allowed; }
+.cantidad__numero { min-width: 2ch; text-align: center; font-weight: 700; }
+
+.carrito-resumen { display: grid; gap: var(--e-2); padding: var(--e-4); background: var(--menta); border-radius: var(--radio); }
+.carrito-resumen__fila { display: flex; justify-content: space-between; gap: var(--e-3); font-size: var(--t-l); max-width: none; }
+.carrito-resumen__envio { display: flex; gap: var(--e-2); align-items: flex-start; font-size: var(--t-s); }
+.carrito-acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.carrito-vacio { display: grid; gap: var(--e-4); justify-items: start; padding-block: var(--e-5); }
+.carrito-vacio__icono { width: 3.5rem; height: 3.5rem; color: var(--coral-profundo); stroke-width: 1.5; }
+
+/* Píldoras con estado (ánimos del Cajón): el elegido se marca en morado */
+.pildora[aria-pressed="true"] { --p-fondo: var(--morado); --p-texto: var(--papel); }
+button.pildora[aria-pressed] { cursor: pointer; }

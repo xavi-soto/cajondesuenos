@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talleres · El Cajón de Sueños</title>
+  <meta name="description" content="Talleres de lectura, cómic, escritura y ciencia para lectores de 8 a 12 años.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="talleres">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><span>03</span><svg class="icono" aria-hidden="true"><use href="#i-lapiz"></use></svg>Talleres</p>
+        <h1>Talleres para leer, crear y jugar</h1>
+        <p class="cabecera-seccion__intro">Cómics, misterios, experimentos y un club de lectura de los que enganchan. Elige el tuyo.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-lapiz"></use></svg>
+      </div>
+    </header>
+
+    <!-- ===== Club del Cajón (destacado) ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-club" id="club"></section>
+
+    <!-- ===== Agenda por meses ===== -->
+    <section class="bloque envoltura agenda" aria-labelledby="t-agenda">
+      <div class="bloque__cabecera">
+        <div>
+          <p class="antetitulo"><svg class="icono" aria-hidden="true"><use href="#i-calendario"></use></svg>Agenda</p>
+          <h2 id="t-agenda">Próximos talleres</h2>
+        </div>
+      </div>
+      <div id="agenda"></div>
+    </section>
+
+    <!-- ===== Cómo funcionan · voz de la familia ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-como">
+      <div class="bloque__cabecera">
+        <div>
+          <p class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+          <h2 id="t-como" style="margin-top:var(--e-3)">Cómo funcionan los talleres</h2>
+        </div>
+      </div>
+      <ul class="pasos pasos--cuatro">
+        <li><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg><h3>Grupos pequeños</h3><p>Máximo 12 participantes, agrupados por edad para que nadie se aburra ni se pierda.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-lapiz"></use></svg><h3>Todo incluido</h3><p>Material, libros de consulta y, en el club, la merienda. Solo hace falta venir.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"></use></svg><h3>Recogida puntual</h3><p>Podéis esperar en la librería o volver a la hora de salida. Os avisamos si algo cambia.</p></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-calendario"></use></svg><h3>Cambios sin líos</h3><p>Si no podéis venir, avisad con 48 horas y os guardamos la plaza para otra fecha.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <!-- ===== Inscripción (formulario de demostración) ===== -->
+  <dialog class="dialogo" id="dialogo-inscripcion" aria-labelledby="inscripcion-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="inscripcion-titulo">¡Te apuntas!</h2>
+      <button type="button" class="boton-cerrar" data-cerrar>Cerrar <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p><b>Taller:</b> <span id="inscripcion-taller"></span></p>
+      <form class="formulario" data-demo="inscripcion-ok">
+        <div class="dos-campos">
+          <div class="campo">
+            <label for="i-lector">Nombre del lector o lectora</label>
+            <input id="i-lector" name="lector" type="text" required>
+          </div>
+          <div class="campo">
+            <label for="i-edad">Edad</label>
+            <select id="i-edad" name="edad" required>
+              <option value="">Elige…</option>
+              <option>8 años</option><option>9 años</option><option>10 años</option><option>11 años</option><option>12 años</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="i-adulto">Nombre de una persona adulta</label>
+          <input id="i-adulto" name="adulto" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="i-contacto">Email o teléfono</label>
+          <input id="i-contacto" name="contacto" type="text" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="i-nota">¿Algo que debamos saber? (opcional)</label>
+          <textarea id="i-nota" name="nota" rows="3" aria-describedby="i-nota-ayuda"></textarea>
+          <span class="campo__ayuda" id="i-nota-ayuda">Alergias, necesidades de apoyo, si viene con un amigo…</span>
+        </div>
+        <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+        <button type="submit" class="boton">Reservar plaza</button>
+      </form>
+      <div class="confirmacion" id="inscripcion-ok" tabindex="-1" hidden>
+        <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Plaza reservada!</h3>
+        <p>En la web real os llegaría la confirmación con todos los detalles. En esta maqueta no se ha enviado nada.</p>
+        <button type="button" class="boton boton--secundario" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Taller completo: lista de espera (demostración) ===== -->
+  <dialog class="dialogo dialogo--sol" id="dialogo-avisadme" aria-labelledby="avisadme-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="avisadme-titulo">Avisadme si queda hueco</h2>
+      <button type="button" class="boton-cerrar" data-cerrar>Cerrar <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p><b><span id="avisadme-taller"></span></b> está completo. Si alguien deja su plaza, os avisamos por orden de llegada.</p>
+      <form class="formulario" data-demo="avisadme-ok">
+        <div class="campo">
+          <label for="w-contacto">Email o teléfono de una persona adulta</label>
+          <input id="w-contacto" name="contacto" type="text" autocomplete="email" required>
+        </div>
+        <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+        <button type="submit" class="boton">Apuntarme a la lista de espera</button>
+      </form>
+      <div class="confirmacion" id="avisadme-ok" tabindex="-1" hidden>
+        <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Estáis en la lista!</h3>
+        <p>En esta maqueta no se ha enviado nada.</p>
+        <button type="button" class="boton boton--secundario" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="data/talleres.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/talleres.js?v=7" defer></script>
+</body>
+</html>

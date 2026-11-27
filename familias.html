@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Familias · El Cajón de Sueños</title>
+  <meta name="description" content="Acompañamiento a familias para elegir libros para lectores de 8 a 12 años: nivel lector, recomendaciones a medida y preguntas frecuentes.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="familias">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <!-- Página en VOZ DE LA FAMILIA (vosotros) -->
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><span>04</span><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+        <h1>Os acompañamos a elegir</h1>
+        <p class="cabecera-seccion__intro">Entre los 8 y los 12 años se decide si leer será un hábito o una obligación. Os ayudamos a acertar con el libro adecuado en el momento adecuado.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-bocadillos"></use></svg>
+      </div>
+    </header>
+
+    <!-- ===== Cómo lo hacemos ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-como">
+      <div class="bloque__cabecera"><h2 id="t-como">Cómo lo hacemos</h2></div>
+      <ol class="pasos pasos--numerados">
+        <li><h3>Nos contáis cómo es</h3><p>Qué le gusta, qué ha leído, qué le aburre. Aunque sea «no le gusta leer»: es un gran punto de partida.</p></li>
+        <li><h3>Os proponemos tres libros</h3><p>Tres opciones distintas, explicadas, para que sea el lector quien elija la última palabra.</p></li>
+        <li><h3>Seguimos en contacto</h3><p>Si no engancha, lo hablamos y probamos otro camino. Cada lector tiene el suyo.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== Nivel lector ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-nivel">
+      <div class="bloque__cabecera">
+        <div>
+          <h2 id="t-nivel">¿En qué punto lector está?</h2>
+          <p>La edad orienta, pero el nivel lector decide. Usamos dos etiquetas sencillas en todo el catálogo.</p>
+        </div>
+      </div>
+      <div class="niveles">
+        <div class="caja nivel nivel--empieza">
+          <h3><svg class="icono" aria-hidden="true"><use href="#i-nivel-empieza"></use></svg>Empieza a leer solo</h3>
+          <ul>
+            <li>Lee con autonomía, pero se cansa con páginas muy densas.</li>
+            <li>Disfruta con capítulos cortos, humor e ilustraciones.</li>
+            <li>Necesita terminar libros para ganar confianza.</li>
+          </ul>
+          <a class="enlace-flecha" href="libros.html?nivel=empieza">Ver libros para este nivel <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+        </div>
+        <div class="caja nivel nivel--soltura">
+          <h3><svg class="icono" aria-hidden="true"><use href="#i-nivel-soltura"></use></svg>Lee con soltura</h3>
+          <ul>
+            <li>Devora libros y busca historias más largas y complejas.</li>
+            <li>Le interesan tramas con giros, misterios y mundos propios.</li>
+            <li>Empieza a tener gustos claros y a defenderlos.</li>
+          </ul>
+          <a class="enlace-flecha" href="libros.html?nivel=soltura">Ver libros para este nivel <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pedir recomendación + ilustración ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-pedir">
+      <div class="dos-columnas">
+        <div class="caja">
+          <h2 id="t-pedir">Pedid una recomendación</h2>
+          <p style="margin-bottom:var(--e-4)">Contadnos un poco y os respondemos con tres propuestas, en la librería o por mensaje.</p>
+          <form class="formulario" data-demo="pedir-ok">
+            <div class="dos-campos">
+              <div class="campo">
+                <label for="p-nombre">Vuestro nombre</label>
+                <input id="p-nombre" name="nombre" type="text" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label for="p-edad">Edad del lector</label>
+                <select id="p-edad" name="edad" required>
+                  <option value="">Elegid…</option>
+                  <option>8 años</option><option>9 años</option><option>10 años</option><option>11 años</option><option>12 años</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="p-contacto">Email o teléfono</label>
+              <input id="p-contacto" name="contacto" type="text" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="p-gustos">¿Qué le gusta? ¿Qué ha leído últimamente?</label>
+              <textarea id="p-gustos" name="gustos" rows="4" required></textarea>
+            </div>
+            <fieldset class="radios">
+              <legend>¿Cómo preferís la recomendación?</legend>
+              <label><input type="radio" name="via" value="tienda" checked> En la librería, con calma</label>
+              <label><input type="radio" name="via" value="mensaje"> Por mensaje</label>
+            </fieldset>
+            <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Esto es una maqueta: el formulario no envía ni guarda ningún dato.</p>
+            <button type="submit" class="boton boton--morado">Pedir recomendación</button>
+          </form>
+          <div class="confirmacion" id="pedir-ok" tabindex="-1" hidden>
+            <h3><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Recibido!</h3>
+            <p>En la web real os responderíamos en dos días laborables con tres propuestas. En esta maqueta no se ha enviado nada.</p>
+            <button type="button" class="boton boton--secundario" data-demo-otra="pedir-ok">Pedir otra recomendación</button>
+          </div>
+        </div>
+
+        <!-- ILUSTRACIÓN: familias-acompanamiento · sugerido 800×700 -->
+        <div class="hueco-ilustracion" data-ilustracion="familias-acompanamiento">
+          <svg viewBox="0 0 400 350" aria-hidden="true" focusable="false">
+            <rect x="40" y="200" width="320" height="120" rx="4" fill="#3DB499"/>
+            <rect x="60" y="120" width="70" height="100" fill="#5F4895"/>
+            <rect x="130" y="90" width="56" height="130" fill="#F7C548"/>
+            <rect x="186" y="140" width="80" height="80" fill="#ED6C64"/>
+            <path d="M270 220l24-120 40 8-24 120z" fill="#E4DDF4"/>
+            <path d="M74 150h42M144 120h28M200 170h52" stroke="#B23A33" stroke-width="4"/>
+            <path d="M40 30h130v70H96l-30 26V100H40z" fill="#FBDCD8"/>
+            <path d="M62 56h86M62 76h50" stroke="#B23A33" stroke-width="5"/>
+            <path d="M240 20h120v64h-26v24l-26-24h-68z" fill="#E4DDF4"/>
+            <path d="M262 44h76M262 62h44" stroke="#5F4895" stroke-width="5"/>
+            <path d="M200 270h0" stroke="#B23A33"/>
+            <path d="M180 260h40M160 290h80" stroke="#B23A33" stroke-width="6"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Preguntas frecuentes ===== -->
+    <section class="bloque envoltura" aria-labelledby="t-preguntas">
+      <div class="bloque__cabecera"><h2 id="t-preguntas">Preguntas que nos hacéis a menudo</h2></div>
+      <div class="preguntas">
+        <details>
+          <summary>No le gusta leer. ¿Por dónde empezamos? <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></summary>
+          <p>Casi siempre es que aún no ha encontrado <i>su</i> libro. Empezamos por lo que ya le gusta (fútbol, videojuegos, animales, bromas) y buscamos formatos ágiles: cómic, capítulos cortos, mucho humor.</p>
+        </details>
+        <details>
+          <summary>Lee libros «de menos edad». ¿Es un problema? <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></summary>
+          <p>No. Releer y leer cosas fáciles da seguridad y placer. Os ayudamos a ofrecerle libros un pasito por encima, sin quitarle los que disfruta.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar un libro si no le engancha? <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></summary>
+          <p>Si está en buen estado y tenéis el ticket, sí, en un plazo de 15 días. Y aprovechamos para afinar la siguiente recomendación.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona «Lo quiero» en la web? <svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></summary>
+          <p>No es una compra online: os apartamos el libro 48 horas en la librería para que vengáis a verlo juntos. Pagáis solo si os lo lleváis.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+</body>
+</html>

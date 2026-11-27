@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Cajón de Sueños · Librería para lectores de 8 a 12 años</title>
+  <meta name="description" content="Librería infantil con libros elegidos uno a uno para lectores de 8 a 12 años, talleres y acompañamiento a familias.">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="inicio">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+
+    <!-- ===== HÉROE · voz del lector ===== -->
+    <section class="heroe" aria-labelledby="heroe-titulo">
+      <div class="envoltura">
+        <div>
+          <h1 id="heroe-titulo">Elige tu próxima <span class="heroe__resalta">aventura</span></h1>
+          <p class="heroe__intro">Libros elegidos uno a uno. Explora, guarda los que te gusten en tu lista y enséñaselos a tu familia.</p>
+          <div class="heroe__acciones">
+            <a class="boton boton--verde" href="libros.html"><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg>Explorar libros</a>
+            <button type="button" class="boton boton--morado" data-abrir-cajon><svg class="icono" aria-hidden="true"><use href="#i-cajon"></use></svg>Abrir el Cajón</button>
+          </div>
+        </div>
+
+        <!-- ILUSTRACIÓN: inicio-heroe · img/estanteria.png (1223×1286, fondo transparente) -->
+        <div class="hueco-ilustracion heroe__ilustracion" data-ilustracion="inicio-heroe">
+          <img src="img/estanteria.png" alt="" width="1223" height="1286" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EL CAJÓN · voz del lector ===== -->
+    <section class="bloque envoltura" aria-labelledby="cajon-titulo-inicio">
+      <div class="panel-cajon">
+        <svg class="icono panel-cajon__icono" aria-hidden="true"><use href="#i-cajon"></use></svg>
+        <div>
+          <h2 id="cajon-titulo-inicio">¿No sabes qué leer? Abre el Cajón</h2>
+          <p>Dinos cómo te sientes y el Cajón saca un libro para ti.</p>
+        </div>
+        <div class="panel-cajon__animos" id="animos-inicio"></div>
+      </div>
+    </section>
+
+    <!-- ===== SELECCIÓN DEL MES (curaduría) ===== -->
+    <section class="bloque envoltura" aria-labelledby="seleccion-inicio">
+      <div class="bloque__cabecera">
+        <div>
+          <h2 id="seleccion-inicio">Los que nos han hecho decir «¡tienes que leerlo!»</h2>
+        </div>
+        <a class="enlace-flecha" href="seleccion.html">Ver toda la Selección <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+      </div>
+      <div class="rejilla-cont"><ul class="rejilla-libros" id="rejilla-seleccion"></ul></div>
+    </section>
+
+    <!-- ===== EXPLORA POR TEMA ===== -->
+    <section class="bloque envoltura" aria-labelledby="temas-inicio">
+      <div class="bloque__cabecera">
+        <div>
+          <h2 id="temas-inicio">¿Qué te apetece leer?</h2>
+        </div>
+      </div>
+      <ul class="temas" id="temas-inicio-lista"></ul>
+    </section>
+
+    <!-- ===== NOVEDADES ===== -->
+    <section class="bloque envoltura" aria-labelledby="novedades-inicio">
+      <div class="bloque__cabecera">
+        <h2 id="novedades-inicio">Recién llegados al Cajón</h2>
+        <a class="enlace-flecha" href="libros.html">Ver todos los libros <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+      </div>
+      <div class="rejilla-cont"><ul class="rejilla-libros" id="rejilla-novedades"></ul></div>
+    </section>
+
+    <!-- ===== TALLERES ===== -->
+    <section class="bloque envoltura" aria-labelledby="talleres-inicio">
+      <div class="bloque__cabecera">
+        <div>
+          <h2 id="talleres-inicio">Próximos talleres</h2>
+          <p>Cómics, misterios y un club de lectura de los que enganchan.</p>
+        </div>
+        <a class="enlace-flecha" href="talleres.html">Ver la agenda completa <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+      </div>
+      <ul class="lista-talleres lista-talleres--dos" id="talleres-proximos"></ul>
+    </section>
+
+    <!-- ===== FAMILIAS · voz de la familia ===== -->
+    <section class="bloque envoltura" aria-labelledby="familias-inicio">
+      <div class="panel-familias">
+        <div>
+          <p class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+          <h2 id="familias-inicio" style="margin-top:var(--e-3)">Os acompañamos a elegir</h2>
+          <ul>
+            <li>Leemos cada libro antes de recomendarlo.</li>
+            <li>Os ayudamos a encontrar el nivel lector de vuestro hijo o hija.</li>
+            <li>Si no sabéis por dónde empezar, os proponemos tres títulos a medida.</li>
+          </ul>
+          <a class="boton" href="familias.html">Pedir una recomendación <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></a>
+        </div>
+        <!-- ILUSTRACIÓN: inicio-familias · sugerido 640×480 -->
+        <div class="hueco-ilustracion" data-ilustracion="inicio-familias">
+          <svg viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+            <path d="M30 40h150v86H96l-34 30v-30H30z" fill="#FFF7EA"/>
+            <path d="M54 72h102M54 96h70" stroke="#B23A33" stroke-width="6"/>
+            <path d="M140 110h150v86h-32v30l-34-30h-84z" fill="#5F4895"/>
+            <path d="M164 140h102M164 164h64" stroke="#FFF7EA" stroke-width="6"/>
+            <path d="M270 24c1.6 11 7 16.4 18 18-11 1.6-16.4 7-18 18-1.6-11-7-16.4-18-18 11-1.6 16.4-7 18-18z" fill="#ED6C64"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="data/talleres.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/inicio.js?v=7" defer></script>
+</body>
+</html>

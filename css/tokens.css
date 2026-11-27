@@ -1,0 +1,103 @@
+/* ==========================================================================
+   El Cajón de Sueños · TOKENS
+   Única fuente de verdad para color, tipografía, espacio y movimiento.
+   Contrastes AA verificados (ver guia.html).
+   ========================================================================== */
+
+:root {
+  /* ---- Paleta base (obligatoria) ---- */
+  --verde:  #3DB499;   /* 01 Libros · texto encima: SIEMPRE tinta (6,61:1) */
+  --coral:  #ED6C64;   /* 03 Talleres · botón "Lo quiero" · texto encima: tinta (5,60:1) */
+  --morado: #5F4895;   /* 02 Selección del Cajón · texto encima: papel (6,93:1) o blanco (7,37:1) */
+
+  /* ---- Acentos ---- */
+  --sol:    #F7C548;   /* 04 Familias · estrellas de Mi lista · texto encima: tinta (10,53:1) */
+  --tinta:  #1E1A2B;   /* SOLO texto de lectura (y anillo de foco). Ya no es borde ni fondo. */
+  --papel:  #FFF7EA;   /* fondo general de lectura */
+  --blanco: #FFFFFF;
+
+  /* ---- Familia coral del logo: sustituye al negro en contornos, sombras y títulos ---- */
+  --coral-medio:    #DC5A51;  /* bordes de controles: papel 3,51 · blanco 3,73 · menta 3,10 (≥3:1) */
+  --coral-profundo: #C9463E;  /* títulos grandes H1/H2: papel 4,46 · menta 3,94 · lila 3,60 · rosa 3,69 */
+  --terracota:      #B23A33;  /* texto y enlaces: papel 5,57 · rosa 4,61 · lila 4,50 · bordes sobre sol 3,68 */
+
+  /* ---- Derivados funcionales (solo cuando verde/coral van COMO TEXTO) ---- */
+  --verde-texto: #1D7562;  /* sobre papel 5,23:1 · sobre blanco 5,57:1 */
+  --coral-texto: var(--terracota);
+
+  /* ---- Tintes para fondos suaves (texto encima: tinta o morado) ---- */
+  --menta: #D5F0E8;   /* tinta 14,10:1 */
+  --rosa:  #FBDCD8;   /* tinta 13,19:1 */
+  --lila:  #E4DDF4;   /* tinta 12,88:1 · morado 5,60:1 */
+
+  /* ---- Línea fina "casi como el fondo, pero más oscura" (decorativa, ~1,35:1) ----
+     Contorno de las ilustraciones y del mueble del menú */
+  --papel-oscuro: #E6D6BC;
+  --papel-fuerte: #EEE2CC;   /* pie de página: entre el fondo y el beige; tinta y morado AA */
+  --sol-oscuro:   #D9A52A;
+  --menta-oscuro: #A6D6C6;
+
+  /* ---- Secciones: color + texto + (número e icono van en el HTML) ---- */
+  --sec-inicio-fondo:     var(--papel);  --sec-inicio-texto:     var(--tinta);
+  --sec-libros-fondo:     var(--verde);  --sec-libros-texto:     var(--tinta);
+  --sec-seleccion-fondo:  var(--morado); --sec-seleccion-texto:  var(--papel);
+  --sec-talleres-fondo:   var(--coral);  --sec-talleres-texto:   var(--tinta);
+  --sec-familias-fondo:   var(--sol);    --sec-familias-texto:   var(--tinta);
+  --sec-visitanos-fondo:  var(--rosa);   --sec-visitanos-texto:  var(--tinta);
+
+  /* ---- Tipografía ---- */
+  --f-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --f-texto:   "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala (rem: escala con el ajuste de texto del usuario). Base = 18px */
+  --t-xs:  0.875rem;                                   /* 14px · solo metadatos */
+  --t-s:   1rem;                                       /* 16px */
+  --t-m:   1.125rem;                                   /* 18px · texto base */
+  --t-l:   1.375rem;                                   /* 22px */
+  --t-xl:  clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);    /* títulos de bloque */
+  --t-xxl: clamp(2.25rem, 1.6rem + 3vw, 4.25rem);      /* títulos de página */
+
+  --interlineado: 1.6;
+  --medida: 65ch;      /* largo máximo de línea */
+
+  /* ---- Espacio ---- */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+
+  /* ---- Forma: "sin contornos ni sombras, solo color de fondo" ----
+     Ni píldoras, ni cajas, ni portadas llevan contorno o sombra.
+     Única excepción: los campos de formulario conservan su borde (sin él no se ve
+     dónde escribir: requisito de accesibilidad, contraste ≥3:1). */
+  --radio:         4px;      /* tarjetas, portadas, paneles */
+  --radio-pildora: 999px;    /* SOLO navegación, filtros y botones */
+  --grosor:        2px;
+  --borde:         var(--grosor) solid var(--coral-medio);  /* controles: píldoras, botones, campos */
+  --borde-suave:   var(--grosor) solid var(--coral);        /* reserva: contorno decorativo (sin uso en la propuesta C) */
+  /* Sin sombras: la separación la da SOLO el color de fondo de cada pieza */
+  --sombra:        none;
+  --sombra-s:      none;
+  --sombra-l:      none;
+  --sombra-fuerte: none;
+
+  /* ---- Accesibilidad ---- */
+  --tactil: 2.75rem;   /* 44px mínimo de área táctil */
+
+  /* ---- Movimiento ---- */
+  --dur-rapida: 150ms;
+  --dur-media:  300ms;
+  --curva:      cubic-bezier(.2, .8, .3, 1.2);  /* pequeño rebote */
+  --curva-suave: cubic-bezier(.25, .8, .25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 0ms;
+    --dur-media:  0ms;
+  }
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Guía de estilo · El Cajón de Sueños</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <style>
+    /* Estilos SOLO de esta página interna */
+    .guia { max-width: 72rem; margin: 0 auto; padding: var(--e-6) var(--e-4) var(--e-8); }
+    .guia > section { margin-top: var(--e-8); }
+    .guia h2 { margin-bottom: var(--e-5); display: flex; align-items: baseline; gap: var(--e-3); }
+    .guia h2 span { font-size: var(--t-s); font-family: var(--f-texto); font-weight: 700; }
+    .aviso { background: var(--morado); color: var(--papel); padding: var(--e-3) var(--e-4); border-radius: var(--radio); font-weight: 700; }
+    .cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-5); margin-top: var(--e-6); }
+    .cabecera img { width: 9rem; }
+    .rejilla { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+    .muestra { border-radius: var(--radio); overflow: hidden; background: var(--blanco); box-shadow: var(--sombra); }
+    .muestra__color { height: 5rem; }
+    .muestra__info { padding: var(--e-3); font-size: var(--t-s); }
+    .muestra__info b { font-family: var(--f-display); font-size: var(--t-m); display: block; }
+    .par { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); box-shadow: var(--sombra-s); border-radius: var(--radio); font-weight: 700; }
+    .par small { font-family: var(--f-display); font-size: var(--t-s); white-space: nowrap; }
+    .pares { display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+    .prohibido { text-decoration: line-through; }
+    .tipo-muestra { border-radius: var(--radio); padding: var(--e-5); background: var(--blanco); box-shadow: var(--sombra); margin-bottom: var(--e-4); }
+    .tipo-muestra small { display: block; font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: var(--e-2); color: var(--verde-texto); }
+    .menu-demo { background: var(--coral); padding: var(--e-6) var(--e-4); border-radius: var(--radio); display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .menu-demo .pildora { border-color: var(--blanco); font-size: var(--t-l); min-height: 3.5rem; justify-content: flex-start; padding-inline: var(--e-4) var(--e-5); }
+    .menu-demo .num { font-family: var(--f-texto); font-weight: 700; font-size: var(--t-s); font-stretch: 100%; text-transform: none; }
+    .fila { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+    .iconos { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+    .iconos figure { box-shadow: var(--sombra-s); border-radius: var(--radio); background: var(--blanco); padding: var(--e-3); text-align: center; font-size: var(--t-xs); }
+    .iconos .icono { width: 2rem; height: 2rem; margin: 0 auto var(--e-2); }
+    .libros { display: grid; gap: var(--e-6) var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+    .libro-ficha { display: flex; flex-direction: column; gap: var(--e-2); font-size: var(--t-s); }
+    .libro-ficha .portada { box-shadow: var(--sombra); }
+    .libro-ficha > span { align-self: flex-start; }
+    .libro-ficha h3 { font-size: var(--t-m); }
+    .libro-ficha .meta { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); font-size: var(--t-xs); font-weight: 700; }
+    .libro-ficha .meta span { display: inline-flex; align-items: center; gap: var(--e-1); }
+    .libro-ficha .gancho { font-style: italic; }
+    .tabla-envoltura { overflow-x: auto; box-shadow: var(--sombra); border-radius: var(--radio); background: var(--blanco); }
+    table { border-collapse: collapse; width: 100%; font-size: var(--t-s); }
+    th, td { text-align: left; padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--lila); vertical-align: top; }
+    th { font-family: var(--f-display); background: var(--lila); color: var(--morado); }
+  </style>
+</head>
+<body>
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <main id="contenido" class="guia">
+    <p class="aviso">Página interna de la maqueta (bloque 0). No aparece en el menú de la web.</p>
+
+    <div class="cabecera">
+      <!-- LOGO: img/cajonsuenoslogo.png (321×321, fondo transparente) -->
+      <img src="img/cajonsuenoslogo.png" alt="El Cajón de Sueños · Experiencias literarias que despiertan la curiosidad" width="321" height="321">
+      <div>
+        <h1>Guía de estilo</h1>
+        <p>Paleta, tipografía, píldoras, iconos y los datos de ejemplo.</p>
+      </div>
+    </div>
+
+    <!-- ================= PALETA ================= -->
+    <section aria-labelledby="t-paleta">
+      <h2 id="t-paleta">Paleta <span>3 base · acentos · familia coral del logo</span></h2>
+      <div class="rejilla" id="paleta"></div>
+    </section>
+
+    <section aria-labelledby="t-pares">
+      <h2 id="t-pares">Pares de contraste <span>WCAG AA</span></h2>
+      <div class="pares" id="pares"></div>
+    </section>
+
+    <!-- ================= TIPOGRAFÍA ================= -->
+    <section aria-labelledby="t-tipo">
+      <h2 id="t-tipo">Tipografía</h2>
+      <div class="tipo-muestra">
+        <small>Bricolage Grotesque · 800 · títulos (voz del lector)</small>
+        <p style="font-family:var(--f-display);font-weight:800;font-size:var(--t-xxl);line-height:1;max-width:none">Elige tu próxima aventura</p>
+      </div>
+      <div class="tipo-muestra">
+        <small>Bricolage Grotesque · 800 condensada 75% · píldora «grito»</small>
+        <p style="font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:var(--t-xl);text-transform:uppercase;line-height:1.1">Misterio · Aventura · Cómic</p>
+      </div>
+      <div class="tipo-muestra">
+        <small>Bricolage Grotesque · 400 ancha · píldora «susurro»</small>
+        <p style="font-family:var(--f-display);font-weight:400;font-size:var(--t-xl);line-height:1.1">abre el cajón y déjate sorprender</p>
+      </div>
+      <div class="tipo-muestra">
+        <small>Atkinson Hyperlegible Next · 400 / 700 / cursiva · texto y tienda (voz de la familia)</small>
+        <p><b>Os acompañamos a elegir.</b> Cada libro de la Selección del Cajón lo hemos leído antes. Si no sabéis por dónde empezar, contadnos qué le gusta a vuestro lector y os proponemos tres títulos. <i>Distingue bien I, l, 1 y b, d.</i></p>
+      </div>
+    </section>
+
+    <!-- ================= PÍLDORAS / SECCIONES ================= -->
+    <section aria-labelledby="t-pildoras">
+      <h2 id="t-pildoras">Secciones en píldoras <span>avance del menú móvil</span></h2>
+      <nav class="menu-demo" aria-label="Muestra del menú (no funcional)">
+        <a class="pildora pildora--verde pildora--grito" href="#t-pildoras"><span class="num">01</span><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg> Libros</a>
+        <a class="pildora pildora--morado pildora--susurro" href="#t-pildoras"><span class="num">02</span><svg class="icono" aria-hidden="true"><use href="#i-sello"></use></svg> Selección del Cajón</a>
+        <a class="pildora pildora--coral pildora--grito" href="#t-pildoras"><span class="num">03</span><svg class="icono" aria-hidden="true"><use href="#i-lapiz"></use></svg> Talleres</a>
+        <a class="pildora pildora--sol pildora--susurro" href="#t-pildoras"><span class="num">04</span><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg> Familias</a>
+        <a class="pildora pildora--rosa pildora--grito" href="#t-pildoras"><span class="num">05</span><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"></use></svg> Visítanos</a>
+      </nav>
+
+      <h3 style="margin:var(--e-6) 0 var(--e-4)">Botones, sello y etiqueta</h3>
+      <div class="fila">
+        <button class="boton" type="button">Lo quiero</button>
+        <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-estrella"></use></svg> Guardar en mi lista</button>
+        <button class="boton boton--morado" type="button">Apuntarme</button>
+        <span class="sello"><svg class="icono" aria-hidden="true"><use href="#i-estrella"></use></svg> Selección del Cajón</span>
+        <span class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg> Para familias</span>
+      </div>
+      <h3 style="margin:var(--e-6) 0 var(--e-4)">Filtros (píldoras)</h3>
+      <div class="fila" id="filtros-demo"></div>
+    </section>
+
+    <!-- ================= ICONOS ================= -->
+    <section aria-labelledby="t-iconos">
+      <h2 id="t-iconos">Iconos propios <span>SVG, trazo 2px</span></h2>
+      <div class="iconos" id="iconos"></div>
+    </section>
+
+    <!-- ================= LIBROS ================= -->
+    <section aria-labelledby="t-libros">
+      <h2 id="t-libros">Los 14 libros de ejemplo <span>ficticios · data/libros.js</span></h2>
+      <div class="libros" id="libros"></div>
+    </section>
+
+    <!-- ================= HUECOS DE ILUSTRACIÓN ================= -->
+    <section aria-labelledby="t-huecos">
+      <h2 id="t-huecos">Huecos de ilustración <span>busca data-ilustracion="…" en el HTML</span></h2>
+      <p style="margin-bottom:var(--e-4)">Cada hueco tiene ahora un SVG provisional. Para poner la ilustración real, sustituye el &lt;svg&gt; por &lt;img src="img/ilustraciones/NOMBRE.png" alt=""&gt; (alt vacío si es decorativa).</p>
+      <div class="tabla-envoltura">
+        <table>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Página</th><th scope="col">Tamaño sugerido</th><th scope="col">Qué va</th></tr></thead>
+          <tbody>
+            <tr><td>inicio-heroe</td><td>index.html</td><td>960×800</td><td>Ilustración principal de la home · <b>ya sustituida</b> por img/estanteria.png</td></tr>
+            <tr><td>inicio-familias</td><td>index.html</td><td>640×480</td><td>Bloque «Os acompañamos a elegir»</td></tr>
+            <tr><td>cajon-escena</td><td>todas (diálogo El Cajón, en js/armazon.js)</td><td>480×300</td><td>Cajón que se abre; si es imagen fija, la animación pasa a ser un fundido</td></tr>
+            <tr><td>familias-acompanamiento</td><td>familias.html</td><td>800×700</td><td>Junto al formulario de recomendación</td></tr>
+            <tr><td>visitanos-mapa</td><td>visitanos.html</td><td>800×600</td><td>Mapa ilustrado o mapa real embebido</td></tr>
+            <tr><td>portada-ID</td><td>catálogo, ficha, etc. (data/libros.js)</td><td>proporción 2:3</td><td>Portada real: rellena el campo «ilustracion» del libro</td></tr>
+            <tr><td>Logo</td><td>todas (js/armazon.js)</td><td>SVG o PNG ≥ 640px</td><td>img/cajonsuenoslogo.png: idealmente en SVG para pantallas de alta resolución</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= TALLERES ================= -->
+    <section aria-labelledby="t-talleres">
+      <h2 id="t-talleres">Talleres de ejemplo <span>data/talleres.js</span></h2>
+      <div class="tabla-envoltura">
+        <table>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Taller</th><th scope="col">Edad</th><th scope="col">Plazas libres</th><th scope="col">Precio</th></tr></thead>
+          <tbody id="talleres"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/iconos.js?v=7"></script>
+  <script src="data/libros.js?v=7"></script>
+  <script src="data/talleres.js?v=7"></script>
+  <script src="js/comun.js?v=7"></script>
+  <script>
+    (function () {
+      var C = window.Cajon, e = C.escapar;
+
+      var paleta = [
+        ["Verde", "#3DB499", "Base · 01 Libros"],
+        ["Coral", "#ED6C64", "Base · 03 Talleres · «Lo quiero»"],
+        ["Morado", "#5F4895", "Base · 02 Selección · sello"],
+        ["Sol", "#F7C548", "Acento · 04 Familias · estrellas"],
+        ["Tinta", "#1E1A2B", "SOLO texto de lectura y anillo de foco"],
+        ["Coral medio", "#DC5A51", "Bordes de controles (3,51:1)"],
+        ["Coral profundo", "#C9463E", "Títulos H1/H2 · contorno de lo coral"],
+        ["Papel", "#FFF7EA", "Acento · fondo de lectura"],
+        ["Verde texto", "#1D7562", "Derivado · verde como texto"],
+        ["Terracota", "#B23A33", "Enlaces y texto coral · trazo de ilustraciones"],
+        ["Menta", "#D5F0E8", "Tinte · fondos suaves"],
+        ["Rosa", "#FBDCD8", "Tinte · 05 Visítanos · fondos suaves"],
+        ["Lila", "#E4DDF4", "Tinte · fondos suaves"]
+      ];
+      document.getElementById("paleta").innerHTML = paleta.map(function (p) {
+        return '<div class="muestra"><div class="muestra__color" style="background:' + p[1] + '"></div>' +
+          '<div class="muestra__info"><b>' + p[0] + '</b>' + p[1] + '<br>' + p[2] + '</div></div>';
+      }).join("");
+
+      var pares = [
+        ["#1E1A2B", "#FFF7EA", "Tinta sobre papel", "15,95"],
+        ["#1E1A2B", "#3DB499", "Tinta sobre verde", "6,61"],
+        ["#1E1A2B", "#ED6C64", "Tinta sobre coral", "5,60"],
+        ["#1E1A2B", "#F7C548", "Tinta sobre sol", "10,53"],
+        ["#FFF7EA", "#5F4895", "Papel sobre morado", "6,93"],
+        ["#F7C548", "#5F4895", "Sol sobre morado (solo grande)", "4,58"],
+        ["#C9463E", "#FFF7EA", "Coral profundo (títulos) sobre papel · grande", "4,46"],
+        ["#B23A33", "#FBDCD8", "Terracota sobre rosa", "4,61"],
+        ["#FFFFFF", "#ED6C64", "Blanco sobre coral (menú) · grande", "3,03"],
+        ["#5F4895", "#FFF7EA", "Morado sobre papel", "6,93"],
+        ["#1D7562", "#FFF7EA", "Verde texto sobre papel", "5,23"],
+        ["#B23A33", "#FFF7EA", "Coral texto sobre papel", "5,57"],
+        ["#5F4895", "#E4DDF4", "Morado sobre lila", "5,60"],
+        ["#1E1A2B", "#D5F0E8", "Tinta sobre menta", "14,10"],
+        ["#FFFFFF", "#3DB499", "Blanco sobre verde · PROHIBIDO", "2,57", 1],
+        ["#3DB499", "#FFF7EA", "Verde como texto · PROHIBIDO", "2,41", 1]
+      ];
+      document.getElementById("pares").innerHTML = pares.map(function (p) {
+        return '<div class="par" style="color:' + p[0] + ';background:' + p[1] + '"><span' + (p[4] ? ' class="prohibido"' : '') + '>' + p[2] + '</span><small>' + p[3] + ':1 ' + (p[4] ? '✗' : '✓') + '</small></div>';
+      }).join("");
+
+      var estilos = ["pildora--verde", "pildora--rosa", "pildora--lila", "pildora--sol", "pildora--menta", "pildora--coral"];
+      var temas = Object.keys(CAJON_TEMAS);
+      document.getElementById("filtros-demo").innerHTML = temas.map(function (t, i) {
+        return '<button type="button" class="pildora ' + estilos[i] + '" aria-pressed="' + (i === 1) + '">' + C.icono(CAJON_TEMAS[t].icono) + e(CAJON_TEMAS[t].nombre) + '</button>';
+      }).join("") + Object.keys(CAJON_NIVELES).map(function (n) {
+        return '<button type="button" class="pildora" aria-pressed="false">' + C.icono(CAJON_NIVELES[n].icono) + e(CAJON_NIVELES[n].nombre) + '</button>';
+      }).join("");
+
+      document.getElementById("iconos").innerHTML = C.iconos.map(function (n) {
+        return '<figure>' + C.icono(n) + '<figcaption>' + n + '</figcaption></figure>';
+      }).join("");
+
+      document.getElementById("libros").innerHTML = CAJON_LIBROS.map(function (l) {
+        var tema = CAJON_TEMAS[l.tema], nivel = CAJON_NIVELES[l.nivel];
+        return '<article class="libro-ficha">' + C.portadaHTML(l) +
+          (l.seleccion ? '<span><span class="sello">' + C.icono("estrella") + 'Selección del Cajón</span></span>' : '') +
+          '<h3>' + e(l.titulo) + '</h3><p>' + e(l.autor) + '</p>' +
+          '<p class="meta"><span>' + C.icono(tema.icono) + e(tema.nombre) + '</span><span>' + C.icono(nivel.icono) + e(nivel.nombre) + '</span><span>' + C.edad(l.edadMin, l.edadMax) + '</span><span>' + C.precio(l.precio) + '</span></p>' +
+          '<p class="gancho">' + e(l.gancho) + '</p></article>';
+      }).join("");
+
+      document.getElementById("talleres").innerHTML = CAJON_TALLERES.map(function (t) {
+        var f = new Date(t.fecha + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+        return '<tr><td>' + f + ', ' + t.hora + '</td><td>' + e(t.nombre) + '</td><td>' + C.edad(t.edadMin, t.edadMax) + '</td><td>' + (t.plazasLibres ? t.plazasLibres + ' de ' + t.plazasTotales : 'Completo') + '</td><td>' + C.precio(t.precio) + '</td></tr>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

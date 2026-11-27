@@ -1,0 +1,118 @@
+/* ==========================================================================
+   El Cajón de Sueños · BASE
+   Reset suave, tipografía, foco visible y movimiento reducido.
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: var(--t-m);
+  line-height: var(--interlineado);
+  overflow-x: hidden;             /* red de seguridad: sin scroll horizontal */
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+p, li, dd { max-width: var(--medida); overflow-wrap: break-word; }
+
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+h1 { font-size: var(--t-xxl); }
+h2 { font-size: var(--t-xl); }
+h3 { font-size: var(--t-l); }
+
+/* Títulos en color, no en negro:
+   H1/H2 (grandes) en coral profundo · H3 en morado.
+   Sobre bloques de color (amarillo, coral, morado…) heredan el color de texto del bloque. */
+h1, h2 { color: var(--coral-profundo); }
+h3, h4 { color: var(--morado); }
+.cabecera-seccion :is(h1, h2, h3),
+.ficha__heroe :is(h1, h2, h3),
+.panel-cajon :is(h1, h2, h3),
+.panel-familias :is(h1, h2, h3),
+.club :is(h1, h2, h3),
+.dialogo__cabecera :is(h1, h2, h3),
+.caja--familias :is(h1, h2, h3),
+.pie :is(h1, h2, h3),
+.menu-movil :is(h1, h2, h3) { color: inherit; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* ---- Foco visible: doble anillo papel/tinta/papel, se ve sobre cualquier color ---- */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid transparent;           /* lo usan los modos de alto contraste */
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--papel),
+    0 0 0 5px var(--tinta),
+    0 0 0 7px var(--papel);
+}
+
+/* ---- Con el menú móvil (o cualquier diálogo) abierto, la página de detrás no se mueve ---- */
+html:has(dialog[open]), html.sin-scroll { overflow: hidden; }
+
+/* ---- Utilidades ---- */
+/* Zonas que reciben el foco por código (confirmaciones, vista familia…): sin anillo,
+   solo sirven para que el lector de pantalla empiece a leer ahí */
+[tabindex="-1"]:focus-visible { box-shadow: none; }
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar-enlace {
+  position: absolute;
+  top: var(--e-2);
+  left: var(--e-2);
+  z-index: 1000;
+  padding: var(--e-3) var(--e-4);
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  border-radius: var(--radio-pildora);
+  transform: translateY(-200%);
+}
+.saltar-enlace:focus-visible { transform: none; }
+
+/* ---- Movimiento reducido: todo efecto se apaga ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

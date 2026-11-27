@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito · El Cajón de Sueños</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/cajonsuenoslogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=7">
+  <link rel="stylesheet" href="css/componentes.css?v=7">
+  <link rel="stylesheet" href="css/armazon.css?v=7">
+  <link rel="stylesheet" href="css/paginas.css?v=7">
+</head>
+<body data-seccion="carrito">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido</a>
+
+  <header class="lateral" id="lateral">
+    <noscript><nav aria-label="Secciones"><a href="index.html">Inicio</a> · <a href="libros.html">01 Libros</a> · <a href="seleccion.html">02 Selección del Cajón</a> · <a href="talleres.html">03 Talleres</a> · <a href="familias.html">04 Familias</a> · <a href="visitanos.html">05 Visítanos</a></nav></noscript>
+  </header>
+
+  <!-- COMPRA DE DEMOSTRACIÓN: enseña cómo funcionará la tienda.
+       No hay pasarela de pago, no se piden datos de tarjeta y nada se envía ni se guarda. -->
+  <main id="contenido" class="contenido" tabindex="-1">
+    <header class="cabecera-seccion">
+      <div class="envoltura">
+        <p class="cabecera-seccion__num"><svg class="icono" aria-hidden="true"><use href="#i-bolsa"></use></svg>Tienda</p>
+        <h1>Tu carrito</h1>
+        <p class="cabecera-seccion__intro">Revisa tus libros, elige cómo te los llevas y listo. Es una compra de demostración: aquí no se cobra nada.</p>
+        <svg class="icono cabecera-seccion__deco" aria-hidden="true"><use href="#i-bolsa"></use></svg>
+      </div>
+    </header>
+
+    <div class="envoltura bloque">
+      <!-- Pasos de la compra -->
+      <ol class="pasos-compra" aria-label="Pasos de la compra">
+        <li data-paso-indicador="1"><span class="pasos-compra__num">1</span>Carrito</li>
+        <li data-paso-indicador="2"><span class="pasos-compra__num">2</span>Entrega</li>
+        <li data-paso-indicador="3"><span class="pasos-compra__num">3</span>Pago</li>
+        <li data-paso-indicador="4"><span class="pasos-compra__num">4</span>¡Listo!</li>
+      </ol>
+
+      <div class="compra">
+        <div class="compra__principal">
+
+          <!-- ===== PASO 1 · Carrito ===== -->
+          <section class="paso" data-paso="1" aria-labelledby="t-paso1">
+            <h2 id="t-paso1" tabindex="-1">Tus libros</h2>
+            <div id="lineas"></div>
+            <div class="vacio" id="carrito-vacio" hidden>
+              <h3>Tu carrito está vacío</h3>
+              <p>Toca la bolsa de cualquier libro para añadirlo, o deja que el Cajón elija por ti.</p>
+              <div class="vacio__acciones">
+                <a class="boton boton--verde" href="libros.html"><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg>Explorar libros</a>
+                <button type="button" class="boton boton--morado" data-abrir-cajon><svg class="icono" aria-hidden="true"><use href="#i-cajon"></use></svg>Abrir el Cajón</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== PASO 2 · Entrega ===== -->
+          <section class="paso caja" data-paso="2" aria-labelledby="t-paso2" hidden>
+            <h2 id="t-paso2" tabindex="-1">¿Cómo te lo llevas?</h2>
+            <form class="formulario" id="form-entrega">
+              <fieldset class="opciones-entrega">
+                <legend class="visualmente-oculto">Forma de entrega</legend>
+                <label class="opcion">
+                  <input type="radio" name="entrega" value="tienda" checked>
+                  <span class="opcion__caja">
+                    <svg class="icono" aria-hidden="true"><use href="#i-tienda"></use></svg>
+                    <span><b>Recoger en la librería</b><br>Gratis · listo en 24 horas</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="entrega" value="casa">
+                  <span class="opcion__caja">
+                    <svg class="icono" aria-hidden="true"><use href="#i-camion"></use></svg>
+                    <span><b>Envío a casa</b><br>3,90 € · gratis desde 35 € · 2-3 días</span>
+                  </span>
+                </label>
+              </fieldset>
+
+              <p class="etiqueta-familias"><svg class="icono" aria-hidden="true"><use href="#i-bocadillos"></use></svg>Para familias</p>
+              <div class="dos-campos">
+                <div class="campo">
+                  <label for="c-nombre">Nombre de una persona adulta</label>
+                  <input id="c-nombre" name="nombre" type="text" autocomplete="name" required>
+                </div>
+                <div class="campo">
+                  <label for="c-email">Email</label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="campo" id="campo-direccion" hidden>
+                <label for="c-direccion">Dirección de envío</label>
+                <input id="c-direccion" name="direccion" type="text" autocomplete="street-address">
+              </div>
+              <p class="aviso-maqueta"><svg class="icono" aria-hidden="true"><use href="#i-bombilla"></use></svg>Demostración: estos datos no se envían ni se guardan.</p>
+              <div class="paso__acciones">
+                <button type="button" class="boton boton--secundario" data-ir-paso="1">Volver al carrito</button>
+                <button type="submit" class="boton">Continuar al pago <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===== PASO 3 · Pago ===== -->
+          <section class="paso caja" data-paso="3" aria-labelledby="t-paso3" hidden>
+            <h2 id="t-paso3" tabindex="-1">¿Cómo quieres pagar?</h2>
+            <form class="formulario" id="form-pago">
+              <fieldset class="opciones-entrega">
+                <legend class="visualmente-oculto">Forma de pago</legend>
+                <label class="opcion">
+                  <input type="radio" name="pago" value="tarjeta" checked>
+                  <span class="opcion__caja"><svg class="icono" aria-hidden="true"><use href="#i-tarjeta"></use></svg><span><b>Tarjeta</b><br>Pago seguro con tu banco</span></span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="pago" value="bizum">
+                  <span class="opcion__caja"><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Bizum</b><br>Desde el móvil</span></span>
+                </label>
+                <label class="opcion" id="opcion-recoger">
+                  <input type="radio" name="pago" value="tienda">
+                  <span class="opcion__caja"><svg class="icono" aria-hidden="true"><use href="#i-tienda"></use></svg><span><b>Pagar al recoger</b><br>Solo si lo recoges en la librería</span></span>
+                </label>
+              </fieldset>
+              <div class="pasarela" aria-hidden="false">
+                <svg class="icono" aria-hidden="true"><use href="#i-tarjeta"></use></svg>
+                <p><b>Aquí iría la pasarela de pago segura del banco.</b> En esta maqueta no se piden datos de tarjeta ni se cobra nada.</p>
+              </div>
+              <div class="paso__acciones">
+                <button type="button" class="boton boton--secundario" data-ir-paso="2">Volver</button>
+                <button type="submit" class="boton">Confirmar pedido de prueba <svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg></button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===== PASO 4 · Confirmación ===== -->
+          <section class="paso confirmacion" data-paso="4" aria-labelledby="t-paso4" hidden>
+            <h2 id="t-paso4" tabindex="-1"><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg>¡Pedido de prueba hecho!</h2>
+            <p id="confirmacion-texto"></p>
+            <p>En la web real te llegaría un email con el resumen. En esta maqueta no se ha cobrado ni enviado nada.</p>
+            <div class="paso__acciones">
+              <a class="boton boton--verde" href="libros.html"><svg class="icono" aria-hidden="true"><use href="#i-libro"></use></svg>Seguir explorando</a>
+              <a class="boton boton--secundario" href="index.html">Volver al inicio</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== Resumen del pedido ===== -->
+        <aside class="compra__resumen caja caja--menta" id="resumen" aria-labelledby="t-resumen">
+          <h2 id="t-resumen">Resumen</h2>
+          <dl class="resumen">
+            <dt id="r-libros-t">Libros</dt><dd id="r-subtotal"></dd>
+            <dt>Envío</dt><dd id="r-envio"></dd>
+            <dt class="resumen__total">Total</dt><dd class="resumen__total" id="r-total"></dd>
+          </dl>
+          <p class="resumen__nota" id="r-nota"></p>
+          <button type="button" class="boton resumen__seguir" data-ir-paso="2" id="r-continuar">Tramitar pedido <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg></button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <script src="js/iconos.js?v=7" defer></script>
+  <script src="data/libros.js?v=7" defer></script>
+  <script src="js/comun.js?v=7" defer></script>
+  <script src="js/armazon.js?v=7" defer></script>
+  <script src="js/carrito.js?v=7" defer></script>
+</body>
+</html>
