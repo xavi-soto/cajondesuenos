@@ -33,7 +33,9 @@
   /* ---- Línea fina "casi como el fondo, pero más oscura" (decorativa, ~1,35:1) ----
      Contorno de las ilustraciones y del mueble del menú */
   --papel-oscuro: #E6D6BC;
-  --papel-fuerte: #EEE2CC;   /* pie de página: entre el fondo y el beige; tinta y morado AA */
+  --papel-fuerte: #EEE2CC;
+  --sol-suave:     #FCEFC8;   /* tinte del amarillo: tinta 14,8:1 */
+  --oro:           #805A00;   /* amarillo como texto: sobre sol-suave 5,42 · blanco 6,9 */   /* pie de página: entre el fondo y el beige; tinta y morado AA */
   --sol-oscuro:   #D9A52A;
   --menta-oscuro: #A6D6C6;
 
@@ -67,14 +69,16 @@
   --e-4: 1rem;
   --e-5: 1.5rem;
   --e-6: 2rem;
-  --e-7: 3rem;
-  --e-8: 4.5rem;
+  --e-7: 4rem;      /* más aire entre bloques */
+  --e-8: 6rem;
 
   /* ---- Forma: "sin contornos ni sombras, solo color de fondo" ----
      Ni píldoras, ni cajas, ni portadas llevan contorno o sombra.
      Única excepción: los campos de formulario conservan su borde (sin él no se ve
      dónde escribir: requisito de accesibilidad, contraste ≥3:1). */
-  --radio:         4px;      /* tarjetas, portadas, paneles */
+  --radio:         1rem;     /* cajas, tarjetas, campos (16px): esquinas suaves y actuales */
+  --radio-l:       1.5rem;   /* paneles grandes, cabeceras y diálogos (24px) */
+  --radio-libro:   6px 10px 10px 6px;  /* portadas: siguen pareciendo libros */
   --radio-pildora: 999px;    /* SOLO navegación, filtros y botones */
   --grosor:        2px;
   --borde:         var(--grosor) solid var(--coral-medio);  /* controles: píldoras, botones, campos */

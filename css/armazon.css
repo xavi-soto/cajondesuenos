@@ -4,26 +4,32 @@
    cabecera de sección a color, contenedor principal y pie.
    ========================================================================== */
 
-:root { --ancho-lateral: 16.5rem; }
+:root { --ancho-lateral: 15rem; }   /* columna estrecha (240px) */
 
 /* ---- Color de la sección activa (la página "cambia de color") ---- */
-body                            { --sec-fondo: var(--papel);  --sec-texto: var(--tinta); }
-body[data-seccion="libros"]     { --sec-fondo: var(--verde);  --sec-texto: var(--tinta); }
-body[data-seccion="seleccion"]  { --sec-fondo: var(--morado); --sec-texto: var(--papel); }
-body[data-seccion="talleres"]   { --sec-fondo: var(--coral);  --sec-texto: var(--tinta); }
-body[data-seccion="familias"]   { --sec-fondo: var(--sol);    --sec-texto: var(--tinta); }
-body[data-seccion="visitanos"]  { --sec-fondo: var(--rosa);   --sec-texto: var(--tinta); }
-body[data-seccion="lista"]      { --sec-fondo: var(--sol);    --sec-texto: var(--tinta); }
-body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(--tinta); }
+/* Cada sección tiene 3 tonos (regla 60-30-10):
+   --sec-fondo   tinte suave para superficies grandes (cabecera)
+   --sec-acento  el color como TEXTO (título, número): contraste AA sobre su tinte
+   --sec-fuerte  el color pleno, solo para detalles (chapa del número) + --sec-fuerte-texto */
+body                            { --sec-fondo: var(--papel);        --sec-texto: var(--tinta); --sec-acento: var(--coral-profundo); --sec-fuerte: var(--coral);  --sec-fuerte-texto: var(--tinta); }
+body[data-seccion="libros"]     { --sec-fondo: var(--menta);        --sec-acento: var(--verde-texto); --sec-fuerte: var(--verde);     --sec-fuerte-texto: var(--tinta); }
+body[data-seccion="seleccion"]  { --sec-fondo: var(--lila);         --sec-acento: var(--morado);      --sec-fuerte: var(--morado);    --sec-fuerte-texto: var(--papel); }
+body[data-seccion="talleres"]   { --sec-fondo: var(--rosa);         --sec-acento: var(--terracota);   --sec-fuerte: var(--coral);     --sec-fuerte-texto: var(--tinta); }
+body[data-seccion="familias"]   { --sec-fondo: var(--sol-suave);    --sec-acento: var(--oro);         --sec-fuerte: var(--sol);       --sec-fuerte-texto: var(--tinta); }
+body[data-seccion="visitanos"]  { --sec-fondo: var(--papel-fuerte); --sec-acento: var(--terracota);   --sec-fuerte: var(--terracota); --sec-fuerte-texto: var(--papel); }
+body[data-seccion="lista"]      { --sec-fondo: var(--sol-suave);    --sec-acento: var(--oro);         --sec-fuerte: var(--sol);       --sec-fuerte-texto: var(--tinta); }
+body[data-seccion="carrito"]    { --sec-fondo: var(--menta);        --sec-acento: var(--verde-texto); --sec-fuerte: var(--verde);     --sec-fuerte-texto: var(--tinta); }
 
-/* Colores de cada cajón del menú (independientes de la página) */
-.c-libros    { --c-fondo: var(--verde);  --c-texto: var(--tinta); }
-.c-seleccion { --c-fondo: var(--morado); --c-texto: var(--papel); }
-.c-talleres  { --c-fondo: var(--coral);  --c-texto: var(--tinta); }
-.c-familias  { --c-fondo: var(--sol);    --c-texto: var(--tinta); }
-.c-visitanos { --c-fondo: var(--rosa);   --c-texto: var(--tinta); }
-.c-inicio    { --c-fondo: var(--papel);  --c-texto: var(--tinta); }
-.c-carrito   { --c-fondo: var(--menta);  --c-texto: var(--tinta); }
+/* Colores de cada cajón del menú (independientes de la página)
+   --c-fondo/--c-texto: color pleno (cajón activo, píldoras del menú móvil)
+   --c-suave/--c-acento: tinte y color de acento (cajones en reposo) */
+.c-libros    { --c-fondo: var(--verde);     --c-texto: var(--tinta); --c-suave: var(--menta);        --c-acento: var(--verde-texto); }
+.c-seleccion { --c-fondo: var(--morado);    --c-texto: var(--papel); --c-suave: var(--lila);         --c-acento: var(--morado); }
+.c-talleres  { --c-fondo: var(--coral);     --c-texto: var(--tinta); --c-suave: var(--rosa);         --c-acento: var(--terracota); }
+.c-familias  { --c-fondo: var(--sol);       --c-texto: var(--tinta); --c-suave: var(--sol-suave);    --c-acento: var(--oro); }
+.c-visitanos { --c-fondo: var(--rosa);      --c-texto: var(--tinta); --c-suave: var(--papel-fuerte); --c-acento: var(--terracota); }
+.c-inicio    { --c-fondo: var(--papel);     --c-texto: var(--tinta); --c-suave: var(--papel);        --c-acento: var(--tinta); }
+.c-carrito   { --c-fondo: var(--menta);     --c-texto: var(--tinta); --c-suave: var(--menta);        --c-acento: var(--verde-texto); }
 
 /* ==========================================================================
    CABECERA GLOBAL · móvil primero: barra superior fija
@@ -37,8 +43,10 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   align-items: center;
   gap: var(--e-2) var(--e-3);
   padding: var(--e-2) var(--e-4);
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--rosa);
+  background: rgb(255 247 234 / .78);           /* efecto cristal al hacer scroll */
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 rgb(237 108 100 / .25);   /* línea finísima coral */
 }
 
 .lateral__logo {
@@ -139,22 +147,25 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
     flex-direction: column;
     align-items: stretch;
     /* Todo se dimensiona con el alto de la ventana para que la barra quepa sin scroll */
-    gap: clamp(0.5rem, 1.8vh, 1rem);
-    padding: clamp(0.75rem, 2.5vh, 1.5rem) var(--e-4) clamp(0.75rem, 2vh, 1rem);
+    gap: clamp(1.75rem, 4.5vh, 3rem);   /* más aire entre logo, menú y botones */
+    padding: clamp(1.25rem, 4vh, 2.75rem) var(--e-5) clamp(1.25rem, 3.5vh, 2.5rem);   /* elementos más estrechos, más margen */
     border-bottom: 0;
     box-shadow: none;
+    background: var(--papel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     overflow-y: auto;   /* solo red de seguridad para ventanas extremadamente bajas */
   }
 
-  .lateral__logo { width: clamp(7.5rem, 24vh, 11.5rem);   /* logo grande: 120-184px */ align-self: center; flex-shrink: 0; }
+  .lateral__logo { width: 6.25rem;   /* logo FIJO (100px): no depende del alto de la ventana */ align-self: center; flex-shrink: 0; }
 
   /* Los cajones crecen para ocupar el alto libre (con tope, para monitores muy altos) */
   .lateral__nav {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
-    min-height: 0;
-    max-height: 32rem;   /* cajones más contenidos en pantallas altas */
+    min-height: min-content;   /* nunca más pequeño que sus cajones: así no puede pisar «Mi lista» */
+    max-height: 24rem;   /* cajones contenidos: la columna respira */
   }
   .lateral__nav .mueble { flex: 1; grid-auto-rows: 1fr; }
   .lateral__nav .mueble > li { display: flex; }
@@ -164,12 +175,13 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   .lateral__acciones {
     flex-direction: column;
     align-items: stretch;
-    gap: clamp(0.375rem, 1vh, 0.5rem);
+    gap: clamp(0.5rem, 1.2vh, 0.625rem);
     flex-shrink: 0;   /* el sobrante (monitores muy altos) queda abajo, no aquí */
     /* Separación con el menú = el alto de una píldora (44px), descontando el gap de la barra */
-    margin-top: calc(var(--tactil) - clamp(0.5rem, 1.8vh, 1rem));
+    margin-top: clamp(1.5rem, 7vh, 4.5rem);   /* separación generosa entre el menú y «Mi lista» */
   }
-  .lateral__acciones .pildora { justify-content: space-between; min-height: var(--tactil); padding-block: 0; font-size: var(--t-s); }   /* más pequeñas, pero con 44px de área táctil */
+  .lateral__acciones .pildora { justify-content: space-between; min-height: 2.5rem; padding-block: 0; padding-inline: var(--e-4); font-size: 0.875rem; }
+  .lateral__acciones .pildora .icono { width: 1.1em; height: 1.1em; }   /* más pequeñas, pero con 44px de área táctil */
   .lateral__acciones .lateral__cajon { justify-content: center; }   /* «Abrir el Cajón» centrado */
   .lateral__cajon { display: inline-flex; }
 
@@ -193,7 +205,7 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   position: relative;
   display: grid;
   gap: var(--e-1);
-  min-height: 4.5rem;
+  min-height: 3.5rem;
   padding: var(--e-2) var(--e-3);
   background: var(--c-fondo);
   color: var(--c-texto);
@@ -230,7 +242,7 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   padding-bottom: var(--e-2);
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: var(--t-m);
+  font-size: 0.9375rem;
   line-height: 1.15;
 }
 .cajon-nav__aqui { display: none; }
@@ -257,11 +269,22 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
 }
 
 /* ---- Ventanas muy bajas (≤ 37rem de alto): logo algo menor para que todo quepa ---- */
-@media (min-width: 64rem) and (max-height: 41rem) {
-  .lateral__logo { width: clamp(5rem, 18vh, 7rem); }
+/* Solo en ventanas de escritorio realmente bajas (menos de ~656px de alto útil)
+   el logo se reduce y el hueco antes de «Mi lista» se acorta, para que todo quepa sin scroll */
+@media (min-width: 64rem) and (max-height: 45rem) {
+  /* Ventanas bajas: el LOGO NO SE REDUCE; ceden los márgenes, los cajones y las píldoras */
+  .lateral { gap: var(--e-5); padding-block: var(--e-4); }
+  .lateral__acciones { margin-top: var(--e-6); gap: var(--e-2); }
+  .lateral .lateral__acciones .pildora { min-height: 2.5rem; }
+  .lateral .mueble { padding: var(--e-2); gap: var(--e-2); }
+  .lateral .lateral__nav .cajon-nav { min-height: 2.5rem; }
 }
-@media (min-width: 64rem) and (max-height: 36rem) {
-  .lateral__logo { width: 4.5rem; }
+@media (min-width: 64rem) and (max-height: 38rem) {
+  .lateral { gap: var(--e-4); padding-block: var(--e-3); }
+  .lateral__acciones { margin-top: var(--e-5); gap: 6px; }
+  .lateral .lateral__acciones .pildora { min-height: 2.25rem; }
+  .lateral .mueble { padding: 6px; gap: 6px; }
+  .lateral .lateral__nav .cajon-nav { min-height: 2.25rem; padding-block: 2px; }
 }
 
 /* ---- Ventanas de escritorio MUY BAJAS: cajones en una sola fila ----
@@ -279,7 +302,7 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   .cajon-nav::after { display: none; }               /* el tirador no cabe en una fila */
   .cajon-nav__fila { display: contents; }
   .cajon-nav__fila > span:first-child { order: 0; }  /* número */
-  .cajon-nav__nombre { order: 1; padding-bottom: 0; font-size: var(--t-s); }
+  .cajon-nav__nombre { order: 1; padding-bottom: 0; font-size: 0.875rem; }
   .cajon-nav__flecha, .cajon-nav__aqui { order: 2; }
   /* "Estás aquí": queda el punto; el texto sigue para lectores de pantalla (y aria-current) */
   .cajon-nav[aria-current] .cajon-nav__aqui { font-size: 0; gap: 0; }
@@ -413,7 +436,7 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
 }
 .cabecera-seccion .envoltura {
   position: relative;
-  padding-block: var(--e-6) var(--e-7);
+  padding-block: var(--e-7) var(--e-7);
 }
 .cabecera-seccion__num {
   display: inline-flex;
@@ -421,13 +444,15 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   gap: var(--e-2);
   margin-bottom: var(--e-3);
   padding: var(--e-1) var(--e-3);
-  background: var(--papel);
-  color: var(--tinta);
+  background: var(--sec-fuerte);
+  color: var(--sec-fuerte-texto);
   border-radius: var(--radio-pildora);
   font-weight: 700;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
-.cabecera-seccion h1 { max-width: 16ch; }
+.cabecera-seccion h1 { max-width: 16ch; color: var(--sec-acento); }
 .cabecera-seccion__intro {
   margin-top: var(--e-4);
   font-size: var(--t-l);
@@ -448,8 +473,9 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   bottom: -2.5rem;
   width: clamp(9rem, 30vw, 16rem);
   height: clamp(9rem, 30vw, 16rem);
-  opacity: .18;
-  stroke-width: 1.5;
+  opacity: .3;
+  color: var(--sec-acento);
+  stroke-width: 1.25;
   pointer-events: none;
 }
 
@@ -457,7 +483,7 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   .cabecera-seccion {
     margin: var(--e-4) var(--e-4) 0;
     border: 0;
-    border-radius: var(--radio);
+    border-radius: var(--radio-l);
   }
 }
 
@@ -481,7 +507,11 @@ body[data-seccion="carrito"]    { --sec-fondo: var(--menta);  --sec-texto: var(-
   font-family: var(--f-display);
   font-weight: 700;
   color: var(--terracota);   /* enlace: 5,57:1 sobre papel */
+  text-decoration: none;
 }
+.enlace-flecha .icono { transition: transform var(--dur-media) var(--curva-suave); }
+.enlace-flecha:hover .icono { transform: translateX(4px); }
+.enlace-flecha:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
 /* ==========================================================================
    PIE

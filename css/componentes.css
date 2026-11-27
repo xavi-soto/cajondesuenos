@@ -11,9 +11,9 @@
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vertical-align: middle;
 }
 
@@ -76,10 +76,10 @@
   border: 0;
   border-radius: var(--radio-pildora);
   font-family: var(--f-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-m);
   text-decoration: none;
-  transition: transform var(--dur-rapida) var(--curva-suave), filter var(--dur-rapida);
+  transition: transform var(--dur-media) var(--curva-suave), filter var(--dur-media);
 }
 .boton:hover { transform: translateY(-2px); filter: brightness(1.05); }
 .boton:active { transform: translateY(1px); }
@@ -122,7 +122,7 @@
   font-weight: 700;
   font-size: var(--t-xs);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 /* ---- Portada marcador (CSS + SVG, sin fotos) ----
@@ -138,7 +138,7 @@
   background: var(--pt-fondo);
   color: var(--pt-texto);
   border: 0;
-  border-radius: var(--radio) calc(var(--radio) * 2) calc(var(--radio) * 2) var(--radio);
+  border-radius: var(--radio-libro);
 }
 
 /* Las unidades cqi solo miden al contenedor desde sus HIJOS: por eso el
@@ -326,7 +326,7 @@
   background: var(--papel);
   color: var(--tinta);
   border: 0;
-  border-radius: var(--radio);
+  border-radius: var(--radio-l);
 }
 .dialogo::backdrop { background: rgb(95 72 149 / .55); }   /* velo morado, no negro */
 .dialogo__cabecera {
